@@ -37,8 +37,6 @@ export const businessJsonLd = {
   knowsAbout: [
     "Elektroinštalacije",
     "Prenova elektroinštalacij",
-    "Električne polnilnice",
-    "Meritve elektroinštalacij",
     "Električne omarice",
     "Razsvetljava",
     "Pametne inštalacije",

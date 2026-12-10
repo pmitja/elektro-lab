@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: `Električar Maribor in okolica | ${NAME}`,
   description:
-    "Zanesljive elektro storitve v Mariboru in okolici. Hišne in industrijske inštalacije, električne polnilnice, meritve, omarice, razsvetljava in vzdrževanje.",
+    "Zanesljive elektro storitve v Mariboru in okolici. Hišne in industrijske inštalacije, prenove, omarice, razsvetljava in vzdrževanje.",
   openGraph: {
     type: "website",
     locale: "sl_SI",

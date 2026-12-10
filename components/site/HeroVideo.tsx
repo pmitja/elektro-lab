@@ -29,6 +29,7 @@ export default function HeroVideo({
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
+    v.muted = true;
     if (v.paused) void v.play();
     else v.pause();
   };
@@ -48,7 +49,16 @@ export default function HeroVideo({
         />
         {allowed && (
           <video
-            ref={ref}
+            ref={(el) => {
+              ref.current = el;
+              if (el) {
+                // React sets `muted` only as a property; force it on the element too.
+                el.muted = true;
+                el.defaultMuted = true;
+                el.volume = 0;
+                el.setAttribute("muted", "");
+              }
+            }}
             className={`hero__video${playing ? " is-playing" : ""}`}
             autoPlay
             muted

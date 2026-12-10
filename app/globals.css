@@ -93,12 +93,9 @@ a {
 
 /* ---------- Type ---------- */
 
+/* Accent word in headings: brand orange, same face as the heading. */
 .serif {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.04em;
-  letter-spacing: -0.035em;
+  color: var(--amber);
 }
 
 .h1,

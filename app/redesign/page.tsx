@@ -30,10 +30,8 @@ const STORITVE = [
   { naslov: "Elektroinštalacije", tekst: "Za hiše, stanovanja, novogradnje, adaptacije in poslovne prostore." },
   { naslov: "Hišne inštalacije", tekst: "Varne in pregledno izvedene inštalacije za domove in manjše objekte." },
   { naslov: "Industrijske inštalacije", tekst: "Zanesljive rešitve za delavnice, poslovne in industrijske objekte." },
-  { naslov: "Električne polnilnice", tekst: "Montaža polnilnic za domove, podjetja in večstanovanjske objekte." },
   { naslov: "Prenova elektroinštalacij", tekst: "Posodobitev starih inštalacij za varnejšo in zanesljivejšo uporabo." },
   { naslov: "Električne omarice", tekst: "Ureditev, menjava, montaža in nadgradnja omaric ter varovalk." },
-  { naslov: "Meritve elektroinštalacij", tekst: "Preverjanje varnosti, ustreznosti in pravilnega delovanja." },
   { naslov: "Razsvetljava", tekst: "Notranja in zunanja razsvetljava za domove in poslovne prostore." },
   { naslov: "Pametne inštalacije", tekst: "Sodobne rešitve za več udobja in učinkovitejše upravljanje prostora." },
   { naslov: "Vtičnice in stikala", tekst: "Montaža in menjava osnovnih elektro elementov za varno uporabo." },
@@ -58,7 +56,6 @@ const FAQ = [
   { vprasanje: "Ali delujete samo v Mariboru?", odgovor: "Primarno delujemo na območju Maribora in okolice. Za večje projekte se lahko dogovorimo tudi za izvedbo na širšem območju." },
   { vprasanje: "Ali izvajate tudi manjša elektro dela?", odgovor: "Da. Uredimo tudi manjše storitve, kot so montaža vtičnic, stikal, luči, varovalk in druga osnovna elektro dela." },
   { vprasanje: "Ali izvajate elektroinštalacije za novogradnje?", odgovor: "Da. Izvajamo elektroinštalacije za hiše, stanovanja, novogradnje in poslovne objekte." },
-  { vprasanje: "Ali izvajate meritve elektroinštalacij?", odgovor: "Da. Meritve so pomembne za preverjanje varnosti, ustreznosti in pravilnega delovanja elektroinštalacij." },
   { vprasanje: "Kako najhitreje dobim ponudbo?", odgovor: "Najhitreje tako, da izpolnite obrazec in na kratko opišete, kaj potrebujete. Pri večjih projektih se lahko dogovorimo tudi za ogled." },
 ];
 
@@ -199,7 +196,7 @@ export default function RedesignPreview() {
                 <span style={s(`${EYEBROW};color:rgba(255,255,255,.6)`)}>Za podjetja</span>
                 <h3 style={s("font:400 30px/1.15 var(--font-serif);margin:0;color:#fff")}>Elektro rešitve za poslovne prostore</h3>
                 <p style={s("font:400 15px/1.65 var(--font-body);color:rgba(255,255,255,.72);margin:0;flex:1")}>
-                  Nove inštalacije, prenove, vzdrževanje, meritve in razsvetljava za pisarne, lokale, delavnice, skladišča in večstanovanjske objekte.
+                  Nove inštalacije, prenove, vzdrževanje in razsvetljava za pisarne, lokale, delavnice, skladišča in večstanovanjske objekte.
                 </p>
                 <a href="#povprasevanje" style={s(`font:600 15px var(--font-body);color:#fff;text-decoration:none;border-bottom:2px solid ${YELLOW};align-self:start;padding-bottom:3px`)}>
                   Povpraševanje za podjetje →
