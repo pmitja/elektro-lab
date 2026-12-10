@@ -3,9 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { Btn } from "@/components/site/ui";
 import { EMAIL, TELEFON, TEL_HREF, NAME } from "@/lib/site";
+import { SERVICE_NAV, serviceHref } from "@/lib/service-nav";
+
+const SERVICES_HREF = "/#storitve";
 
 const NAV = [
   { label: "Domov", href: "/" },
@@ -24,6 +28,8 @@ export default function SiteHeader({
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState(active);
+  const [subOpen, setSubOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const services = active === "/" ? document.getElementById("storitve") : null;
@@ -82,15 +88,43 @@ export default function SiteHeader({
           </Link>
 
           <nav className="site-nav" aria-label="Glavna navigacija">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={item.href === current ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV.map((item) =>
+              item.href === SERVICES_HREF ? (
+                <div key={item.href} className="nav-drop">
+                  <Link
+                    href={item.href}
+                    aria-current={item.href === current ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                  <div className="nav-drop__panel">
+                    <ul>
+                      {SERVICE_NAV.map((sv) => {
+                        const href = serviceHref(sv.slug);
+                        return (
+                          <li key={sv.slug}>
+                            <Link
+                              href={href}
+                              aria-current={pathname === href ? "page" : undefined}
+                            >
+                              {sv.label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={item.href === current ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
 
           <div className="site-header__actions">
@@ -118,16 +152,58 @@ export default function SiteHeader({
       {open && (
         <div id="mobile-menu" className="mobile-menu">
           <nav aria-label="Mobilna navigacija">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={item.href === current ? "page" : undefined}
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV.map((item) =>
+              item.href === SERVICES_HREF ? (
+                <div key={item.href} className="mobile-menu__group">
+                  <div className="mobile-menu__row">
+                    <Link
+                      href={item.href}
+                      aria-current={item.href === current ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                    <button
+                      type="button"
+                      className="mobile-menu__toggle"
+                      aria-expanded={subOpen}
+                      aria-controls="mobile-storitve"
+                      aria-label={subOpen ? "Skrij storitve" : "Prikaži storitve"}
+                      onClick={() => setSubOpen((v) => !v)}
+                    >
+                      <ChevronDown size={24} aria-hidden="true" />
+                    </button>
+                  </div>
+                  {subOpen && (
+                    <ul id="mobile-storitve" className="mobile-menu__sub">
+                      {SERVICE_NAV.map((sv) => {
+                        const href = serviceHref(sv.slug);
+                        return (
+                          <li key={sv.slug}>
+                            <Link
+                              href={href}
+                              aria-current={pathname === href ? "page" : undefined}
+                              onClick={() => setOpen(false)}
+                            >
+                              {sv.label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  )}
+                </div>
+              ) : (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={item.href === current ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
           </nav>
           <div className="mobile-menu__contact">
             <Btn href={ctaHref}>Pošlji povpraševanje</Btn>

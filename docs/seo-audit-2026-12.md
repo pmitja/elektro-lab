@@ -1,4 +1,4 @@
-# SEO audit: El Janko Mont (elektro-lab.si)
+# SEO audit: El Janko Mont (el-janko-mont.si)
 
 Datum: 10. 12. 2026 · Obseg: lokalna koda (Next.js 16), renderiran HTML na `localhost:3000`, sitemap, robots, JSON-LD.
 Ni pregledano: Search Console, dejanski promet, Google Business Profile, hitrost na produkciji (PageSpeed). Te podatke rabimo za naslednji krog.
@@ -30,7 +30,7 @@ Za **vodilno** pozicijo pa stran trenutno nima dovolj površine. Ima samo 3 inde
 | Problem | Vpliv | Dokaz | Popravek |
 |---|---|---|---|
 | **Ni favicona** | Srednji | V `<head>` ni `<link rel="icon">`, v `app/` ni `icon.*` ali `favicon.ico`. Google v mobilnih rezultatih prikaže favicon ob imenu strani. | Dodaj `app/icon.png` (npr. 512×512) in `app/apple-icon.png` iz `public/brand`. |
-| **`og:url` na podstraneh kaže na domačo stran** | Nizek–srednji | `/o-nas` in `/kontakt` imata `og:url = https://www.elektro-lab.si`. Podedovano iz `app/layout.tsx`. | Odstrani `url` iz layout `openGraph` ali ga nastavi v vsaki strani. |
+| **`og:url` na podstraneh kaže na domačo stran** | Nizek–srednji | `/o-nas` in `/kontakt` imata `og:url = https://www.el-janko-mont.si`. Podedovano iz `app/layout.tsx`. | Odstrani `url` iz layout `openGraph` ali ga nastavi v vsaki strani. |
 | **OG slika je WebP, ni 1200×630** | Nizek | `og:image = about-electrician-cabinet.webp`. Nekateri odjemalci (Viber, starejši FB/LinkedIn) WebP ne prikažejo zanesljivo. | `app/opengraph-image.jpg` 1200×630 z logotipom in "Električar Maribor". |
 | **Schema je minimalna in samo na domači** | Srednji | JSON-LD vsebuje samo name, telephone, email, `areaServed: "Maribor in okolica"`, `addressLocality`. | Razširi (glej spodaj) in premakni v layout, da je na vseh straneh. |
 | **`/storitve` preusmerja na `/#storitve`** | Srednji | `next.config.ts`, 301. Zavržen URL, ki bi lahko nosil ključno besedo. | Ko nastane stran storitev, preusmeritev odstrani. |
@@ -45,13 +45,13 @@ Za **vodilno** pozicijo pa stran trenutno nima dovolj površine. Ima samo 3 inde
 {
   "@context": "https://schema.org",
   "@type": "ElectricalContractor",
-  "@id": "https://www.elektro-lab.si/#business",
+  "@id": "https://www.el-janko-mont.si/#business",
   "name": "El Janko Mont",
-  "url": "https://www.elektro-lab.si",
-  "logo": "https://www.elektro-lab.si/brand/el-janko-mont-stacked.png",
-  "image": "https://www.elektro-lab.si/opengraph-image.jpg",
+  "url": "https://www.el-janko-mont.si",
+  "logo": "https://www.el-janko-mont.si/brand/el-janko-mont-stacked.png",
+  "image": "https://www.el-janko-mont.si/opengraph-image.jpg",
   "telephone": "+38640536395",
-  "email": "info@elektro-lab.si",
+  "email": "info@el-janko-mont.si",
   "priceRange": "€€",
   "address": {
     "@type": "PostalAddress",
@@ -105,7 +105,7 @@ Ostalo:
 
 1. **Google Business Profile.** Kategorija "Električar" (primarna), dodatne: "Elektro inštalater", "Servis polnilnih postaj za EV" (če obstaja). Če nimate poslovnih prostorov za stranke, nastavite kot *service-area business* z naštetimi kraji. Dodajte vse storitve, fotografije del, delovni čas, link na stran.
 2. **Ocene.** Po vsakem zaključenem delu pošljite stranki SMS z direktno povezavo za oceno. Cilj: 20+ ocen v prvem letu, odgovor na vsako. To je najpomembnejši faktor v map packu, ki ga lahko neposredno vplivate.
-3. **NAP doslednost.** Trenutno se pojavljajo tri različice imena: "El Janko Mont" (`lib/site.ts`), "El-Janko Mont" (`/redesign`), "El-mont Janko" (ime repozitorija), domena in e-pošta pa sta `elektro-lab.si` in v `public/brand` sta dva logotipa (El Janko Mont in Elektro Lab). Določite **eno** uradno ime, ki se ujema z registracijo v AJPES, in ga uporabljajte povsod: stran, GBP, bizi.si, Facebook, imeniki. Neskladja zmanjšujejo zaupanje Googla, da gre za isto podjetje.
+3. **NAP doslednost.** Trenutno se pojavljajo tri različice imena: "El Janko Mont" (`lib/site.ts`), "El-Janko Mont" (`/redesign`), "El-mont Janko" (ime repozitorija), domena in e-pošta sta od 10. 12. `el-janko-mont.si` (prej `elektro-lab.si`), v `public/brand` sta dva logotipa (El Janko Mont in Elektro Lab). Določite **eno** uradno ime, ki se ujema z registracijo v AJPES, in ga uporabljajte povsod: stran, GBP, bizi.si, Facebook, imeniki. Neskladja zmanjšujejo zaupanje Googla, da gre za isto podjetje.
 4. **Imeniki (citations):** bizi.si, ePodjetniki/Itis, najdi.si, Mojster.net, Obrtniška zbornica (OOZ Maribor), Facebook stran. Povsod isti NAP.
 5. **Naslov.** Na strani je samo "Maribor". Za schema in GBP rabite vsaj poštno številko; ulico lahko v GBP skrijete, če ste service-area.
 
@@ -176,7 +176,7 @@ Ocena po rubriki claude-seo, po tehničnih popravkih 10. 12. Ocena je groba, ker
 | GBP signali | 25 | 4 | Na strani ni sledi GBP (ni zemljevida, place ID, ocen, delovnega časa) |
 | Ocene in ugled | 20 | 1 | Ocen ni nikjer; ni `aggregateRating` |
 | Lokalni on-page | 20 | 10 | Kraj v title in H1 vseh strani, `tel:` povezave. Manjkajo strani storitev in polni naslov |
-| NAP doslednost | 15 | 6 | Telefon in e-pošta se ujemata s schema. Ime: logotip "El-Janko Mont", besedilo "El Janko Mont", domena `elektro-lab.si`. Ni naslova |
+| NAP doslednost | 15 | 6 | Telefon in e-pošta se ujemata s schema. Ime: logotip "El-Janko Mont", besedilo "El Janko Mont", domena `el-janko-mont.si` (usklajena 10. 12.). Ni naslova |
 | Lokalna schema | 10 | 6 | Pravilni podtip `ElectricalContractor`, `areaServed` s kraji. Manjkajo `geo`, `openingHoursSpecification`, poštna številka, `aggregateRating` |
 | Lokalne povezave | 10 | 1 | Ni vidnih signalov (OOZ, mediji, partnerji) |
 | **Skupaj** | 100 | **~28** | Tip: *service-area business*, panoga: home services |

@@ -4,6 +4,7 @@ import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { Btn, PulseLine } from "@/components/site/ui";
 import { EMAIL, NAME, TELEFON, TEL_HREF } from "@/lib/site";
 import { PHOTO_CREDITS } from "@/lib/photos";
+import { SERVICES, serviceHref } from "@/lib/services";
 
 const COMPANY = [
   { label: "Domov", href: "/" },
@@ -98,6 +99,16 @@ export default function SiteFooter({
                   {COMPANY.map((l) => (
                     <li key={l.href}>
                       <Link href={l.href}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Storitve</h3>
+                <ul>
+                  {SERVICES.map((l) => (
+                    <li key={l.slug}>
+                      <Link href={serviceHref(l.slug)}>{l.short}</Link>
                     </li>
                   ))}
                 </ul>

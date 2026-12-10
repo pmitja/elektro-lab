@@ -11,6 +11,7 @@ export default function ContactSection({
   intro,
   note,
   id = "kontakt",
+  defaultService,
 }: {
   eyebrow?: string;
   title: React.ReactNode;
@@ -18,6 +19,7 @@ export default function ContactSection({
   intro: string;
   note: string;
   id?: string;
+  defaultService?: string;
 }) {
   return (
     <section id={id} className="frame-section" aria-labelledby={`${id}-title`}>
@@ -49,7 +51,7 @@ export default function ContactSection({
               </a>
             </div>
           </div>
-          <InquiryForm intro={intro} note={note} />
+          <InquiryForm intro={intro} note={note} defaultService={defaultService} />
         </div>
       </div>
     </section>

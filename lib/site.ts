@@ -1,9 +1,9 @@
 export const NAME = "El Janko Mont";
 export const TELEFON = "040 536 395";
 export const TEL_HREF = "tel:+38640536395";
-export const EMAIL = "info@elektro-lab.si";
+export const EMAIL = "info@el-janko-mont.si";
 export const NASLOV = "Maribor";
-export const SITE_URL = "https://www.elektro-lab.si";
+export const SITE_URL = "https://www.el-janko-mont.si";
 export const TELEFON_INTL = "+38640536395";
 
 export const OBMOCJA = [

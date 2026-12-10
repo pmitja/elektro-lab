@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import {
+  ArrowUpRight,
   Building2,
   Home as HomeIcon,
   MessageCircleQuestion,
@@ -18,6 +20,7 @@ import { HScroll, WordReveal } from "@/components/site/motion";
 import HeroVideo from "@/components/site/HeroVideo";
 import { BUSINESS_ID, NAME } from "@/lib/site";
 import { PHOTOS } from "@/lib/photos";
+import { SERVICES, serviceHref } from "@/lib/services";
 
 export const metadata: Metadata = {
   title: {
@@ -371,32 +374,48 @@ export default function Home() {
               </div>
             }
           >
-            {STORITVE.map((s, i) => (
-              <article
-                key={s.naslov}
-                className="svc"
-              >
-                <div className="cover-media">
-                  <Photo
-                    src={s.photo}
-                    alt=""
-                    source="illustration"
-                    subject={s.subject}
-                    sizes="(max-width: 980px) 80vw, 420px"
-                  />
-                </div>
-                <div className="svc__top">
-                  <span className="svc__num">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="svc__pill">{s.pill}</span>
-                </div>
-                <div className="svc__body">
-                  <h3 className="h3">{s.naslov}</h3>
-                  <p>{s.tekst}</p>
-                </div>
-              </article>
-            ))}
+            {STORITVE.map((s, i) => {
+              const page = SERVICES.find((p) => p.short === s.naslov);
+              const href = page ? serviceHref(page.slug) : undefined;
+              const body = (
+                <>
+                  <div className="cover-media">
+                    <Photo
+                      src={s.photo}
+                      alt=""
+                      source="illustration"
+                      subject={s.subject}
+                      sizes="(max-width: 980px) 80vw, 420px"
+                    />
+                  </div>
+                  <div className="svc__top">
+                    <span className="svc__num">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="svc__pill">{s.pill}</span>
+                  </div>
+                  <div className="svc__body">
+                    <h3 className="h3">{s.naslov}</h3>
+                    <p>{s.tekst}</p>
+                    {href && (
+                      <span className="svc__more">
+                        Več o storitvi{" "}
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </span>
+                    )}
+                  </div>
+                </>
+              );
+              return href ? (
+                <Link key={s.naslov} href={href} className="svc">
+                  {body}
+                </Link>
+              ) : (
+                <article key={s.naslov} className="svc">
+                  {body}
+                </article>
+              );
+            })}
           </HScroll>
         </section>
 
