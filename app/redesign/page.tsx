@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import s from "@/lib/s";
 import { instrumentSerif } from "@/lib/fonts";
 import { TELEFON, EMAIL } from "@/lib/site";
@@ -66,6 +67,9 @@ function Rule({ color = HAIR }: { color?: string }) {
 }
 
 export default function RedesignPreview() {
+  // Interni predogled: v produkciji vrne 404.
+  if (process.env.NODE_ENV === "production") notFound();
+
   return (
     <div className={instrumentSerif.variable} style={s(`background:${CREAM};color:${INK}`)}>
       <style>{`

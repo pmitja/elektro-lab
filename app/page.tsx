@@ -1,85 +1,188 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import s from "@/lib/s";
-import { TELEFON, EMAIL, NASLOV } from "@/lib/site";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import MobileCtaBar from "@/components/MobileCtaBar";
-import { GeneratedIcon, GeneratedImage } from "@/components/GeneratedMedia";
-import ImageSlot from "@/components/ImageSlot";
-import InquiryForm from "@/components/InquiryForm";
-import RevealInit from "@/components/RevealInit";
-import HeroGsap from "@/components/HeroGsap";
+import Image from "next/image";
+import {
+  Building2,
+  Home as HomeIcon,
+  MessageCircleQuestion,
+  Plus,
+  ShieldCheck,
+  Users,
+  Wrench,
+  Zap,
+} from "lucide-react";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import ContactSection, { CtaBar } from "@/components/site/ContactSection";
+import { Btn, Eyebrow, Photo, PulseLine } from "@/components/site/ui";
+import { HScroll, WordReveal } from "@/components/site/motion";
+import HeroVideo from "@/components/site/HeroVideo";
+import { BUSINESS_ID, NAME } from "@/lib/site";
+import { PHOTOS } from "@/lib/photos";
 
 export const metadata: Metadata = {
-  title: { absolute: "Električar Maribor in okolica | Elektro storitve | El-Janko Mont" },
+  title: {
+    absolute: `Električar Maribor in okolica | ${NAME}`,
+  },
   description:
     "Zanesljive elektro storitve v Mariboru in okolici. Hišne in industrijske inštalacije, polnilnice, meritve, omarice, razsvetljava in elektro vzdrževanje.",
   alternates: { canonical: "/" },
 };
 
-const CHECK_ITEMS = [
-  "Elektro dela za domove in podjetja",
-  "Urejena in natančna izvedba",
-  "Delujemo v Mariboru in okolici",
-  "Svetovanje, izvedba in preverjanje",
-];
+type Service = {
+  naslov: string;
+  tekst: string;
+  pill: string;
+  photo: string;
+  subject: string;
+};
 
-const HERO_TAGS = ["Elektroinštalacije", "Prenove", "Meritve", "Razsvetljava", "Pametne inštalacije", "Vzdrževanje"];
-
-const STORITVE = [
-  { naslov: "Elektroinštalacije", tekst: "Izvedba elektroinštalacij za hiše, stanovanja, novogradnje, adaptacije in poslovne prostore.", icon: "electrical-installation" },
-  { naslov: "Hišne inštalacije", tekst: "Varne in pregledno izvedene električne inštalacije za hiše, stanovanja in manjše objekte.", icon: "house-installation" },
-  { naslov: "Industrijske inštalacije", tekst: "Zanesljive električne inštalacije za delavnice, poslovne prostore in industrijske objekte.", icon: "industrial-installation" },
-  { naslov: "Električne polnilnice", tekst: "Montaža električnih polnilnic za domove, podjetja in večstanovanjske objekte.", icon: "ev-charger" },
-  { naslov: "Prenova elektroinštalacij", tekst: "Zamenjava in posodobitev starih inštalacij za varnejšo, preglednejšo in bolj zanesljivo uporabo.", icon: "renovation" },
-  { naslov: "Električne omarice", tekst: "Ureditev, menjava, montaža in nadgradnja električnih omaric ter varovalk.", icon: "cabinet" },
-  { naslov: "Meritve elektroinštalacij", tekst: "Izvajanje meritev za preverjanje varnosti, ustreznosti in pravilnega delovanja elektroinštalacij.", icon: "measurement" },
-  { naslov: "Razsvetljava", tekst: "Montaža notranje in zunanje razsvetljave za domove, poslovne prostore, okolico objektov in delovne površine.", icon: "lighting" },
-  { naslov: "Pametne inštalacije", tekst: "Sodobne elektro rešitve za več udobja, boljši nadzor in učinkovitejše upravljanje prostora.", icon: "smart-installation" },
-  { naslov: "Vtičnice, stikala in varovalke", tekst: "Montaža, menjava in ureditev osnovnih elektro elementov za varno in praktično uporabo.", icon: "outlet-switch-fuse" },
-  { naslov: "Elektro vzdrževanje", tekst: "Redno in občasno elektro vzdrževanje za podjetja, poslovne prostore in večje objekte.", icon: "maintenance" },
+const STORITVE: Service[] = [
+  {
+    naslov: "Elektroinštalacije",
+    tekst:
+      "Izvedba elektroinštalacij za hiše, stanovanja, novogradnje, adaptacije in poslovne prostore.",
+    pill: "Novogradnje in adaptacije",
+    photo: "/generated/services/elektroinstalacije.jpg",
+    subject: "cable runs into a distribution cabinet",
+  },
+  {
+    naslov: "Hišne inštalacije",
+    tekst:
+      "Varne in pregledno izvedene električne inštalacije za hiše, stanovanja in manjše objekte.",
+    pill: "Hiše in stanovanja",
+    photo: "/generated/services/hisne-instalacije.jpg",
+    subject: "electrician wiring a meter base on a house wall",
+  },
+  {
+    naslov: "Industrijske inštalacije",
+    tekst:
+      "Zanesljive električne inštalacije za delavnice, poslovne prostore in industrijske objekte.",
+    pill: "Delavnice in obrati",
+    photo: "/generated/services/industrijske-instalacije.jpg",
+    subject: "industrial installation",
+  },
+  {
+    naslov: "Električne polnilnice",
+    tekst:
+      "Montaža električnih polnilnic za domove, podjetja in večstanovanjske objekte.",
+    pill: "Domovi in podjetja",
+    photo: "/generated/services/polnilnice.jpg",
+    subject: "row of electric vehicle chargers",
+  },
+  {
+    naslov: "Prenova elektroinštalacij",
+    tekst:
+      "Zamenjava in posodobitev starih inštalacij za varnejšo, preglednejšo in bolj zanesljivo uporabo.",
+    pill: "Stare napeljave",
+    photo: "/generated/services/prenova.jpg",
+    subject: "old fuse box before renovation",
+  },
+  {
+    naslov: "Električne omarice",
+    tekst:
+      "Ureditev, menjava, montaža in nadgradnja električnih omaric ter varovalk.",
+    pill: "Montaža in nadgradnja",
+    photo: "/generated/services/omarice.jpg",
+    subject: "wired breaker panel",
+  },
+  {
+    naslov: "Meritve elektroinštalacij",
+    tekst:
+      "Izvajanje meritev za preverjanje varnosti, ustreznosti in pravilnega delovanja elektroinštalacij.",
+    pill: "Varnost in ustreznost",
+    photo: "/generated/services/meritve.jpg",
+    subject: "multimeter",
+  },
+  {
+    naslov: "Razsvetljava",
+    tekst:
+      "Montaža notranje in zunanje razsvetljave za domove, poslovne prostore, okolico objektov in delovne površine.",
+    pill: "Notranja in zunanja",
+    photo: "/generated/services/razsvetljava.jpg",
+    subject: "lighting",
+  },
+  {
+    naslov: "Pametne inštalacije",
+    tekst:
+      "Sodobne elektro rešitve za več udobja, boljši nadzor in učinkovitejše upravljanje prostora.",
+    pill: "Udobje in nadzor",
+    photo: "/generated/services/pametne-instalacije.jpg",
+    subject: "smart installation",
+  },
+  {
+    naslov: "Vtičnice, stikala in varovalke",
+    tekst:
+      "Montaža, menjava in ureditev osnovnih elektro elementov za varno in praktično uporabo.",
+    pill: "Manjša elektro dela",
+    photo: "/generated/services/vticnice.jpg",
+    subject: "back of a socket module with N and L terminals",
+  },
+  {
+    naslov: "Elektro vzdrževanje",
+    tekst:
+      "Redno in občasno elektro vzdrževanje za podjetja, poslovne prostore in večje objekte.",
+    pill: "Za podjetja",
+    photo: "/generated/services/vzdrzevanje.jpg",
+    subject: "electrician working from a lift on a building",
+  },
 ];
 
 const PROCES = [
-  { st: "01", naslov: "Pošljete povpraševanje", tekst: "Preko obrazca ali telefona nam sporočite, kaj potrebujete in kje se objekt nahaja." },
-  { st: "02", naslov: "Pregledamo zahteve", tekst: "Preverimo obseg del in se po potrebi dogovorimo za ogled ali dodatne informacije." },
-  { st: "03", naslov: "Pripravimo predlog izvedbe", tekst: "Predlagamo ustrezno rešitev in jasno opredelimo naslednje korake." },
-  { st: "04", naslov: "Izvedemo elektro dela", tekst: "Dela izvedemo strokovno, varno in z mislijo na dolgoročno zanesljivost." },
-  { st: "05", naslov: "Preverimo delovanje", tekst: "Po zaključku preverimo izvedbo in poskrbimo, da je vse pripravljeno za uporabo." },
+  {
+    naslov: "Pošljete povpraševanje",
+    tekst:
+      "Preko obrazca ali telefona nam sporočite, kaj potrebujete in kje se objekt nahaja.",
+  },
+  {
+    naslov: "Pregledamo zahteve",
+    tekst:
+      "Preverimo obseg del in se po potrebi dogovorimo za ogled ali dodatne informacije.",
+  },
+  {
+    naslov: "Pripravimo predlog izvedbe",
+    tekst: "Predlagamo ustrezno rešitev in jasno opredelimo naslednje korake.",
+  },
+  {
+    naslov: "Izvedemo elektro dela",
+    tekst:
+      "Dela izvedemo strokovno, varno in z mislijo na dolgoročno zanesljivost.",
+  },
+  {
+    naslov: "Preverimo delovanje",
+    tekst:
+      "Po zaključku preverimo izvedbo in poskrbimo, da je vse pripravljeno za uporabo.",
+  },
 ];
 
-const PREDNOSTI = [
-  "Zanesljiva izvedba elektro del",
-  "Delovanje v Mariboru in okolici",
-  "Rešitve za domove in podjetja",
-  "Jasna komunikacija",
-  "Urejeno delo na objektu",
-  "Celovit pristop od dogovora do izvedbe",
+const STEVILKE = [
+  { n: "5+", t: "let izkušenj z elektro deli" },
+  { n: "100+", t: "izvedenih projektov" },
+  { n: "100%", t: "preverjena in varna izvedba" },
+  { n: "11", t: "elektro storitev na enem mestu" },
 ];
 
 const FAQ = [
-  { vprasanje: "Ali delujete samo v Mariboru?", odgovor: "Primarno delujemo na območju Maribora in okolice. Za večje projekte se lahko dogovorimo tudi za izvedbo na širšem območju." },
-  { vprasanje: "Ali izvajate tudi manjša elektro dela?", odgovor: "Da. Uredimo tudi manjše storitve, kot so montaža vtičnic, stikal, luči, varovalk in druga osnovna elektro dela." },
-  { vprasanje: "Ali izvajate elektroinštalacije za novogradnje?", odgovor: "Da. Izvajamo elektroinštalacije za hiše, stanovanja, novogradnje in poslovne objekte." },
-  { vprasanje: "Ali izvajate meritve elektroinštalacij?", odgovor: "Da. Meritve so pomembne za preverjanje varnosti, ustreznosti in pravilnega delovanja elektroinštalacij." },
-  { vprasanje: "Kako najhitreje dobim ponudbo?", odgovor: "Najhitreje tako, da izpolnite obrazec in na kratko opišete, kaj potrebujete. Pri večjih projektih se lahko dogovorimo tudi za ogled." },
+  {
+    q: "Ali delujete samo v Mariboru?",
+    a: "Primarno delujemo na območju Maribora in okolice. Za večje projekte se lahko dogovorimo tudi za izvedbo na širšem območju.",
+  },
+  {
+    q: "Ali izvajate tudi manjša elektro dela?",
+    a: "Da. Uredimo tudi manjše storitve, kot so montaža vtičnic, stikal, luči, varovalk in druga osnovna elektro dela.",
+  },
+  {
+    q: "Ali izvajate elektroinštalacije za novogradnje?",
+    a: "Da. Izvajamo elektroinštalacije za hiše, stanovanja, novogradnje in poslovne objekte.",
+  },
+  {
+    q: "Ali izvajate meritve elektroinštalacij?",
+    a: "Da. Meritve so pomembne za preverjanje varnosti, ustreznosti in pravilnega delovanja elektroinštalacij.",
+  },
+  {
+    q: "Kako najhitreje dobim ponudbo?",
+    a: "Najhitreje tako, da izpolnite obrazec in na kratko opišete, kaj potrebujete. Pri večjih projektih se lahko dogovorimo tudi za ogled.",
+  },
 ];
-
-const MARQUEE = ["POŠLJI POVPRAŠEVANJE", "POKLIČI ELEKTRIČARJA", "MARIBOR IN OKOLICA"];
-const MARQUEE_RUN = Array.from({ length: 8 }, () => MARQUEE).flat();
-
-function Check() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFB400" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
-  );
-}
-
-function Arrow({ size = 15, stroke = "#020817", width = 2.4 }: { size?: number; stroke?: string; width?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={stroke} strokeWidth={width} strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-  );
-}
 
 export default function Home() {
   return (
@@ -89,368 +192,420 @@ export default function Home() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "ElectricalContractor",
-            name: "El-Janko Mont",
-            telephone: TELEFON,
-            email: EMAIL,
-            areaServed: "Maribor in okolica",
-            address: { "@type": "PostalAddress", addressLocality: NASLOV },
+            "@type": "FAQPage",
+            about: { "@id": BUSINESS_ID },
+            mainEntity: FAQ.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
           }),
         }}
       />
-      <RevealInit />
-      <HeroGsap />
-      <Header active="/" ctaHref="#povprasevanje" />
+      <SiteHeader active="/" ctaHref="#povprasevanje" />
 
-      {/* HERO */}
-      <section style={s("background:#020817;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:46px 46px;position:relative;overflow:hidden")}>
-        <div data-gsap-hero-glow style={s("position:absolute;top:-160px;right:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,0,.13),transparent 65%)")}></div>
-        <div data-gsap-hero className="amx-hero" style={s("max-width:1200px;margin:0 auto;padding:72px 24px 64px;display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:start;position:relative")}>
-          <div data-gsap-hero-copy>
-            <div style={s("display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 14px;margin-bottom:26px")}>
-              <span className="amx-dot" style={s("width:7px;height:7px;border-radius:50%;background:#FFB400")}></span>
-              <span style={s("font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.75)")}>Elektro storitve · Maribor in okolica</span>
+      <main id="main">
+        {/* HERO */}
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="frame hero__frame">
+            <HeroVideo
+              poster={PHOTOS.hero}
+              src="/generated/hero/hero.mp4"
+              alt="Električar ureja ožičenje v razdelilni omarici"
+            />
+            <PulseLine className="line-art--hero" />
+
+            <div className="wrap hero__inner">
+              <div
+                data-enter
+                style={{ display: "flex", flexDirection: "column" }}
+              >
+                <div className="hero__badge">
+                  <span className="hero__badge-icon" aria-hidden="true">
+                    <Zap size={17} strokeWidth={2.4} />
+                  </span>
+                  <span className="hero__badge-text">
+                    <strong>Maribor in okolica</strong>
+                    <span>elektro storitve za domove in podjetja</span>
+                  </span>
+                </div>
+                <h1 id="hero-title" className="h1 hero__title">
+                  Električar za <span className="serif">Maribor</span> in
+                  okolico
+                </h1>
+              </div>
+
+              <div className="hero__bottom" data-enter>
+                <div className="hero__copy">
+                  <p>
+                    Zanesljive elektro storitve za domove, stanovanja,
+                    novogradnje in podjetja. Poskrbimo za varne, urejene in
+                    strokovno izvedene elektro rešitve, od manjših montaž do
+                    celovitih elektroinštalacij.
+                  </p>
+                  <div className="btn-row">
+                    <Btn href="#povprasevanje">Pošlji povpraševanje</Btn>
+                    <Btn href="#storitve" variant="glass">
+                      Poglej storitve
+                    </Btn>
+                  </div>
+                </div>
+                <div className="hero__stats">
+                  <div className="glass-stat">
+                    <span>Izkušnje</span>
+                    <strong>5+ let</strong>
+                  </div>
+                  <div className="glass-stat">
+                    <span>Izvedeni projekti</span>
+                    <strong>100+</strong>
+                  </div>
+                  <div className="glass-stat">
+                    <span>Storitve</span>
+                    <strong>11</strong>
+                  </div>
+                </div>
+              </div>
             </div>
-            <h1 style={s("font:700 clamp(38px,4.6vw,58px)/1.06 'Space Grotesk',sans-serif;letter-spacing:-0.025em;color:#fff;margin:0 0 20px")}>
-              Električar za <span style={s("color:#FFB400")}>Maribor</span> in okolico
-            </h1>
-            <p style={s("font:400 17px/1.65 'Instrument Sans',sans-serif;color:rgba(255,255,255,.72);margin:0 0 30px;max-width:540px")}>
-              Zanesljive elektro storitve za domove, stanovanja, novogradnje in podjetja. Poskrbimo za varne, urejene in strokovno izvedene elektro rešitve — od manjših montaž do celovitih elektroinštalacij.
-            </p>
-            <div className="amx-2col" style={s("display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-bottom:34px;max-width:560px")}>
-              {CHECK_ITEMS.map((item) => (
-                <div key={item} style={s("display:flex;align-items:center;gap:10px")}>
-                  <Check />
-                  <span style={s("font:500 14.5px 'Instrument Sans',sans-serif;color:rgba(255,255,255,.85)")}>{item}</span>
+          </div>
+        </section>
+
+        {/* CELOSTNI PRISTOP */}
+        <section className="section" aria-labelledby="pristop-title">
+          <div className="wrap">
+            <div className="statement-row">
+              <div>
+                <Eyebrow>Celostni pristop</Eyebrow>
+                <h2 id="pristop-title" className="sr-only">
+                  Elektro storitve na enem mestu
+                </h2>
+              </div>
+              <WordReveal text="Pri elektro delih je pomembno, da so izvedena varno, natančno in dolgoročno zanesljivo. Zato vsak projekt obravnavamo celostno, od svetovanja do izvedbe, preverjanja in zaključka." />
+            </div>
+
+            <div className="bento">
+              <article className="card card--photo">
+                <div className="cover-media">
+                  <Photo
+                    src={PHOTOS.homeClients}
+                    alt="Električar montira stropno svetilko v prenovljenem domu"
+                    source="illustration"
+                    subject="electrician fitting a ceiling light in a home"
+                    sizes="(max-width: 980px) 100vw, 640px"
+                  />
+                </div>
+                <span className="card__tag">
+                  <span className="card__icon" aria-hidden="true">
+                    <HomeIcon size={14} />
+                  </span>
+                  Za zasebne stranke
+                </span>
+                <div style={{ display: "grid", gap: 12 }}>
+                  <h3 className="h3">Za domove, stanovanja in novogradnje</h3>
+                  <p>
+                    Ne glede na to, ali gradite hišo, prenavljate stanovanje ali
+                    želite urediti posamezno elektro rešitev, poskrbimo za
+                    strokovno izvedbo, jasen dogovor in urejen zaključek del.
+                  </p>
+                </div>
+              </article>
+
+              <article className="card">
+                <span className="card__icon" aria-hidden="true">
+                  <Building2 size={20} />
+                </span>
+                <h3 className="h3">Elektro rešitve za podjetja</h3>
+                <p>
+                  Izvajamo elektro dela za pisarne, lokale, delavnice,
+                  skladišča, poslovne prostore in večstanovanjske objekte.
+                </p>
+                <div className="card__thumb">
+                  <Photo
+                    src={PHOTOS.cableTray}
+                    alt="Kabelska polica s položenimi kabli v poslovnem objektu"
+                    subject="cable tray in a commercial building"
+                    sizes="(max-width: 980px) 50vw, 400px"
+                  />
+                </div>
+              </article>
+
+              <article className="card card--navy">
+                <span className="card__icon" aria-hidden="true">
+                  <ShieldCheck size={20} />
+                </span>
+                <h3 className="h3">Zakaj izbrati {NAME}?</h3>
+                <p>
+                  Ker pri elektriki ni prostora za površno izvedbo. Naš cilj je,
+                  da so elektro dela narejena varno, pregledno in tako, da vam
+                  dolgoročno služijo brez skrbi.
+                </p>
+                <PulseLine />
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* STORITVE */}
+        <section
+          id="storitve"
+          className="section--navy on-navy"
+          aria-labelledby="storitve-title"
+        >
+          <HScroll
+            head={
+              <div
+                className="head-row"
+                style={{ marginBottom: "clamp(32px, 4vh, 56px)" }}
+              >
+                <div>
+                  <Eyebrow>Storitve</Eyebrow>
+                  <h2 id="storitve-title" className="h2">
+                    Kaj lahko <span className="serif">uredimo</span> za vas?
+                  </h2>
+                </div>
+                <div className="head-row__side">
+                  <p className="lead">
+                    Na enem mestu uredimo širok nabor elektro storitev za
+                    domove, stanovanja, novogradnje in podjetja.
+                  </p>
+                </div>
+              </div>
+            }
+          >
+            {STORITVE.map((s, i) => (
+              <article
+                key={s.naslov}
+                className="svc"
+              >
+                <div className="cover-media">
+                  <Photo
+                    src={s.photo}
+                    alt=""
+                    source="illustration"
+                    subject={s.subject}
+                    sizes="(max-width: 980px) 80vw, 420px"
+                  />
+                </div>
+                <div className="svc__top">
+                  <span className="svc__num">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="svc__pill">{s.pill}</span>
+                </div>
+                <div className="svc__body">
+                  <h3 className="h3">{s.naslov}</h3>
+                  <p>{s.tekst}</p>
+                </div>
+              </article>
+            ))}
+          </HScroll>
+        </section>
+
+        {/* PROCES */}
+        <section id="proces" className="section" aria-labelledby="proces-title">
+          <div className="wrap">
+            <div className="head-row">
+              <div>
+                <Eyebrow icon={<Wrench size={14} strokeWidth={2.4} />}>
+                  Proces
+                </Eyebrow>
+                <h2 id="proces-title" className="h2">
+                  Kako poteka <span className="serif">sodelovanje</span>?
+                </h2>
+              </div>
+              <div className="head-row__side">
+                <p className="lead">
+                  Pet korakov, ena ekipa. Od prvega klica do preverjenega
+                  delovanja.
+                </p>
+                <Btn href="#povprasevanje" variant="navy">
+                  Pošlji povpraševanje
+                </Btn>
+              </div>
+            </div>
+            <ol
+              className="steps"
+              style={{ listStyle: "none", margin: 0, padding: 0 }}
+            >
+              {PROCES.map((k, i) => (
+                <li key={k.naslov} className="step">
+                  {i === PROCES.length - 1 && (
+                    <Image
+                      className="step__art"
+                      src="/generated/process-blueprint.webp"
+                      alt=""
+                      width={720}
+                      height={1220}
+                      sizes="300px"
+                      data-source="illustration"
+                      data-subject="blueprint of a distribution cabinet and pylon"
+                    />
+                  )}
+                  <span className="step__num">{i + 1}</span>
+                  <div>
+                    <h3 className="h3">{k.naslov}</h3>
+                    <p>{k.tekst}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* ŠTEVILKE */}
+        <section
+          className="section section--white"
+          aria-labelledby="stevilke-title"
+        >
+          <div className="wrap">
+            <div className="head-row">
+              <div>
+                <Eyebrow>Številke</Eyebrow>
+                <h2 id="stevilke-title" className="h2">
+                  Lokalna ekipa, ki jo poznate{" "}
+                  <span className="serif">po imenu</span>
+                </h2>
+              </div>
+              <div className="head-row__side">
+                <p className="lead">
+                  Podjetjem in fizičnim strankam v Mariboru in okolici pomagamo
+                  pri novogradnjah, prenovah, vzdrževanju in meritvah.
+                </p>
+              </div>
+            </div>
+            <div className="numbers">
+              {STEVILKE.map((s) => (
+                <div key={s.t} className="number">
+                  <strong>{s.n}</strong>
+                  <span>{s.t}</span>
                 </div>
               ))}
             </div>
-            <div style={s("display:flex;flex-wrap:wrap;gap:14px;margin-bottom:40px")}>
-              <a href="#povprasevanje" className="hv-bg-yellow" style={s("display:inline-flex;align-items:center;gap:8px;background:#FFB400;color:#020817;font:600 15.5px 'Instrument Sans',sans-serif;padding:15px 28px;border-radius:12px;text-decoration:none")}>
-                Pošlji povpraševanje
-                <Arrow />
-              </a>
-              <a href={`tel:${TELEFON}`} className="hv-border-strong" style={s("display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.28);color:#fff;font:600 15.5px 'Instrument Sans',sans-serif;padding:15px 28px;border-radius:12px;text-decoration:none")}>
-                Pokliči električarja
-              </a>
+          </div>
+        </section>
+
+        {/* ZA KOGA */}
+        <section className="section" aria-labelledby="zakoga-title">
+          <div className="wrap">
+            <div className="head-row">
+              <div>
+                <Eyebrow icon={<Users size={14} strokeWidth={2.4} />}>
+                  Za koga
+                </Eyebrow>
+                <h2 id="zakoga-title" className="h2">
+                  Za koga izvajamo <span className="serif">elektro</span>{" "}
+                  storitve?
+                </h2>
+              </div>
             </div>
-            <div style={s("border-top:1px solid rgba(255,255,255,.12);padding-top:22px;display:flex;flex-wrap:wrap;gap:8px 18px")}>
-              {HERO_TAGS.map((tag, i) => (
-                <span key={tag} style={{ display: "contents" }}>
-                  <span style={s("font:500 13px 'Space Grotesk',sans-serif;color:rgba(255,255,255,.5)")}>{tag}</span>
-                  {i < HERO_TAGS.length - 1 && <span style={s("color:#FFB400;font-size:12px")}>•</span>}
-                </span>
+            <div className="audience">
+              <article className="card card--navy">
+                <p className="statement" style={{ color: "#fff" }}>
+                  Podjetja potrebujejo zanesljive elektro rešitve, ki omogočajo
+                  nemoteno delo in varno uporabo prostorov.
+                </p>
+                <div className="audience__foot">
+                  <span className="card__icon" aria-hidden="true">
+                    <Building2 size={20} />
+                  </span>
+                  <span>
+                    <strong>Podjetja</strong>
+                    <span>
+                      Za pisarne, lokale, skladišča, delavnice in poslovne
+                      prostore.
+                    </span>
+                  </span>
+                </div>
+                <PulseLine />
+              </article>
+              <div className="audience__stack">
+                <article className="card">
+                  <span className="card__icon" aria-hidden="true">
+                    <HomeIcon size={20} />
+                  </span>
+                  <div>
+                    <h3 className="h3">Lastniki hiš in stanovanj</h3>
+                    <p>
+                      Za prenove, novogradnje, adaptacije in manjša elektro
+                      dela.
+                    </p>
+                  </div>
+                </article>
+                <article className="card">
+                  <span className="card__icon" aria-hidden="true">
+                    <Wrench size={20} />
+                  </span>
+                  <div>
+                    <h3 className="h3">Investitorji in izvajalci</h3>
+                    <p>
+                      Za novogradnje, večje prenove in projekte, kjer je
+                      potrebna usklajena izvedba.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section
+          id="vprasanja"
+          className="section"
+          style={{ paddingTop: 0 }}
+          aria-labelledby="faq-title"
+        >
+          <div className="wrap faq">
+            <div className="faq__intro">
+              <div>
+                <Eyebrow
+                  icon={<MessageCircleQuestion size={14} strokeWidth={2.4} />}
+                >
+                  Vprašanja
+                </Eyebrow>
+                <h2 id="faq-title" className="h2">
+                  Pogosta <span className="serif">vprašanja</span>
+                </h2>
+              </div>
+              <p className="lead">
+                Kratki odgovori o območju dela, manjših posegih, novogradnjah,
+                meritvah in ponudbi.
+              </p>
+              <Btn href="#povprasevanje" variant="navy">
+                Vprašajte nas
+              </Btn>
+            </div>
+            <div className="faq__list">
+              {FAQ.map((f, i) => (
+                <details key={f.q} className="faq__item" open={i === 0}>
+                  <summary>
+                    {f.q}
+                    <span className="faq__plus" aria-hidden="true">
+                      <Plus size={18} />
+                    </span>
+                  </summary>
+                  <p>{f.a}</p>
+                </details>
               ))}
             </div>
           </div>
+        </section>
 
-          {/* OBRAZEC */}
-          <div data-gsap-hero-panel>
-            <InquiryForm
-              intro="Na kratko opišite, kaj potrebujete. Odgovorili vam bomo v najkrajšem možnem času."
-              note="Vaše podatke uporabimo izključno za pripravo odgovora na povpraševanje."
-            />
-          </div>
-        </div>
-      </section>
+        {/* KONTAKT */}
+        <ContactSection
+          title={
+            <>
+              Potrebujete električarja v <span className="serif">Mariboru</span>{" "}
+              ali okolici?
+            </>
+          }
+          text="Pošljite povpraševanje in nam povejte, kaj želite urediti. Pripravili bomo predlog rešitve in se dogovorili za naslednji korak."
+          intro="Na kratko opišite, kaj potrebujete. Odgovorili vam bomo v najkrajšem možnem času."
+          note="Vaše podatke uporabimo izključno za pripravo odgovora na povpraševanje."
+        />
+      </main>
 
-      {/* STATISTIČNA VRSTICA */}
-      <section style={s("background:#fff")}>
-        <div style={s("max-width:1200px;margin:0 auto;padding:0 24px")}>
-          <div className="amx-stats" style={s("background:#0C182E;border-radius:22px;margin-top:-34px;position:relative;z-index:5;box-shadow:0 20px 50px rgba(2,8,23,.18);display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px;align-items:center;padding:26px 30px")}>
-            <div style={s("display:flex;align-items:center;gap:16px")}>
-              <ImageSlot shape="circle" placeholder="Foto ekipe" style={{ width: 62, height: 62, flex: "none" }} />
-              <span style={s("font:600 15.5px/1.4 'Space Grotesk',sans-serif;color:#fff")}>
-                Lokalna ekipa,
-                <br />
-                ki jo poznate po imenu
-              </span>
-            </div>
-            <div style={s("display:flex;flex-direction:column;gap:4px;border-left:1px solid rgba(255,255,255,.14);padding-left:24px")}>
-              <span style={s("font:700 30px 'Space Grotesk',sans-serif;color:#FFB400;letter-spacing:-0.02em")}>10+</span>
-              <span style={s("font:500 13px 'Instrument Sans',sans-serif;color:rgba(255,255,255,.65)")}>let izkušenj z elektro deli</span>
-            </div>
-            <div style={s("display:flex;flex-direction:column;gap:4px;border-left:1px solid rgba(255,255,255,.14);padding-left:24px")}>
-              <span style={s("font:700 30px 'Space Grotesk',sans-serif;color:#FFB400;letter-spacing:-0.02em")}>300+</span>
-              <span style={s("font:500 13px 'Instrument Sans',sans-serif;color:rgba(255,255,255,.65)")}>izvedenih projektov</span>
-            </div>
-            <div style={s("display:flex;flex-direction:column;gap:4px;border-left:1px solid rgba(255,255,255,.14);padding-left:24px")}>
-              <span style={s("font:700 30px 'Space Grotesk',sans-serif;color:#FFB400;letter-spacing:-0.02em")}>100%</span>
-              <span style={s("font:500 13px 'Instrument Sans',sans-serif;color:rgba(255,255,255,.65)")}>preverjena in varna izvedba</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* SEKCIJA 2 */}
-      <section style={s("background:#fff")}>
-        <div className="amx-2col" style={s("max-width:1200px;margin:0 auto;padding:88px 24px;display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center")}>
-          <div>
-            <div style={s("display:flex;align-items:center;gap:9px;margin-bottom:16px")}>
-              <span style={s("width:9px;height:9px;background:#FFB400;border-radius:2px")}></span>
-              <span style={s("font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6")}>Celostni pristop</span>
-            </div>
-            <h2 style={s("font:700 clamp(28px,3.2vw,38px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0 0 26px")}>
-              Elektro storitve <span style={s("background:linear-gradient(transparent 58%,#FFB400 58%)")}>na enem mestu</span>
-            </h2>
-            <div style={s("position:relative")}>
-              <ImageSlot shape="rounded" radius={18} placeholder="Foto: elektro dela na objektu" style={{ width: "100%", height: 300, display: "block" }} />
-              <div style={s("position:absolute;bottom:-16px;right:-14px;background:#FFB400;border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 30px rgba(2,8,23,.2)")}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#020817"><polygon points="13,2 4,14 11,14 9,22 20,9 13,9"></polygon></svg>
-                <span style={s("font:600 13.5px 'Space Grotesk',sans-serif;color:#020817")}>Maribor in okolica</span>
-              </div>
-            </div>
-          </div>
-          <div>
-            <p style={s("font:400 16.5px/1.7 'Instrument Sans',sans-serif;color:#47536B;margin:0 0 14px")}>
-              Pri elektro delih je pomembno, da so izvedena varno, natančno in dolgoročno zanesljivo. Zato vsak projekt obravnavamo celostno — od osnovnega svetovanja do izvedbe, preverjanja in zaključka.
-            </p>
-            <p style={s("font:400 16.5px/1.7 'Instrument Sans',sans-serif;color:#47536B;margin:0 0 26px")}>
-              Podjetjem in fizičnim strankam v Mariboru in okolici pomagamo pri novogradnjah, prenovah, vzdrževanju, montaži, meritvah, razsvetljavi in sodobnih elektro rešitvah.
-            </p>
-            <Link href="/storitve" style={s("display:inline-flex;align-items:center;gap:8px;font:600 15px 'Instrument Sans',sans-serif;color:#020817;text-decoration:none;border-bottom:2px solid #FFB400;padding-bottom:3px")}>
-              Poglej storitve
-              <Arrow size={14} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* SEKCIJA 3: KARTICE */}
-      <section style={s("background:#F5F6F8;background-image:linear-gradient(180deg,rgba(245,246,248,.9),rgba(245,246,248,.96)),url('/generated/soft-electrical-bg.webp');background-size:cover;background-position:center")}>
-        <div style={s("max-width:1200px;margin:0 auto;padding:88px 24px")}>
-          <div style={s("display:flex;align-items:center;gap:9px;margin-bottom:16px;justify-content:center")}>
-            <span style={s("width:9px;height:9px;background:#FFB400;border-radius:2px")}></span>
-            <span style={s("font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6")}>Storitve</span>
-          </div>
-          <h2 style={s("font:700 clamp(28px,3.2vw,38px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0 0 44px;text-align:center")}>
-            Kaj lahko <span style={s("background:linear-gradient(transparent 58%,#FFB400 58%)")}>uredimo</span> za vas?
-          </h2>
-          <div className="home-services-grid">
-            {STORITVE.map((item) => (
-              <Link key={item.naslov} href="/storitve" className="home-service-card hv-card">
-                <span className="home-service-card__icon" aria-hidden="true">
-                  <GeneratedIcon name={item.icon} alt="" size={112} collection="icons-v2" />
-                </span>
-                <span className="home-service-card__title">{item.naslov}</span>
-                <span className="home-service-card__copy">{item.tekst}</span>
-                <span className="home-service-card__link">
-                  Več o storitvah
-                  <Arrow size={13} stroke="#B08A00" width={2.6} />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SEKCIJA 4: DOMOVI */}
-      <section style={s("background:#fff")}>
-        <div className="amx-2col" style={s("max-width:1200px;margin:0 auto;padding:88px 24px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center")}>
-          <ImageSlot shape="rounded" radius={20} placeholder="Foto: elektroinštalacije v novogradnji" style={{ width: "100%", height: 400 }} />
-          <div>
-            <div style={s("display:flex;align-items:center;gap:9px;margin-bottom:16px")}>
-              <span style={s("width:9px;height:9px;background:#FFB400;border-radius:2px")}></span>
-              <span style={s("font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6")}>Za zasebne stranke</span>
-            </div>
-            <h2 style={s("font:700 clamp(26px,3vw,36px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0 0 18px")}>Za domove, stanovanja in novogradnje</h2>
-            <p style={s("font:400 16px/1.7 'Instrument Sans',sans-serif;color:#47536B;margin:0 0 12px")}>
-              Ne glede na to, ali gradite hišo, prenavljate stanovanje ali želite urediti posamezno elektro rešitev, poskrbimo za strokovno izvedbo, jasen dogovor in urejen zaključek del.
-            </p>
-            <p style={s("font:400 16px/1.7 'Instrument Sans',sans-serif;color:#47536B;margin:0 0 26px")}>
-              Pomagamo pri razpeljavi kablov, montaži vtičnic in stikal, razsvetljavi, električnih omaricah, meritvah in drugih elektro delih, ki jih potrebuje vaš dom.
-            </p>
-            <a href="#povprasevanje" className="hv-bg-navy" style={s("display:inline-flex;align-items:center;gap:8px;background:#020817;color:#fff;font:600 15px 'Instrument Sans',sans-serif;padding:14px 24px;border-radius:12px;text-decoration:none")}>
-              Pošlji povpraševanje za dom
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* SEKCIJA 5: PODJETJA */}
-      <section style={s("background:#0C182E;background-image:linear-gradient(90deg,rgba(12,24,46,.96),rgba(12,24,46,.76)),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px),url('/generated/soft-electrical-bg.webp');background-size:cover,46px 46px,46px 46px,cover;background-position:center")}>
-        <div className="amx-2col" style={s("max-width:1200px;margin:0 auto;padding:88px 24px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center")}>
-          <div>
-            <div style={s("display:flex;align-items:center;gap:9px;margin-bottom:16px")}>
-              <span style={s("width:9px;height:9px;background:#FFB400;border-radius:2px")}></span>
-              <span style={s("font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.55)")}>Za podjetja</span>
-            </div>
-            <h2 style={s("font:700 clamp(26px,3vw,36px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0 0 18px;color:#fff")}>Elektro rešitve za podjetja</h2>
-            <p style={s("font:400 16px/1.7 'Instrument Sans',sans-serif;color:rgba(255,255,255,.72);margin:0 0 12px")}>
-              Podjetja potrebujejo zanesljive elektro rešitve, ki omogočajo nemoteno delo in varno uporabo prostorov. Izvajamo elektro dela za pisarne, lokale, delavnice, skladišča, poslovne prostore in večstanovanjske objekte.
-            </p>
-            <p style={s("font:400 16px/1.7 'Instrument Sans',sans-serif;color:rgba(255,255,255,.72);margin:0 0 26px")}>
-              Poskrbimo za nove inštalacije, prenove, vzdrževanje, meritve, razsvetljavo in nadgradnje obstoječih sistemov.
-            </p>
-            <a href="#povprasevanje" className="hv-bg-yellow" style={s("display:inline-flex;align-items:center;gap:8px;background:#FFB400;color:#020817;font:600 15px 'Instrument Sans',sans-serif;padding:14px 24px;border-radius:12px;text-decoration:none")}>
-              Pošlji povpraševanje za podjetje
-            </a>
-          </div>
-          <div style={s("position:relative;width:100%;height:400px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 22px 60px rgba(0,0,0,.18)")}>
-            <GeneratedImage src="/generated/about-electrician-cabinet.webp" alt="Urejanje električne omarice v poslovnem prostoru" sizes="(max-width: 980px) 100vw, 560px" />
-          </div>
-        </div>
-      </section>
-
-      {/* SEKCIJA 6: PROCES */}
-      <section style={s("background:#fff")}>
-        <div style={s("max-width:1200px;margin:0 auto;padding:88px 24px")}>
-          <div style={s("display:flex;align-items:center;gap:9px;margin-bottom:16px;justify-content:center")}>
-            <span style={s("width:9px;height:9px;background:#FFB400;border-radius:2px")}></span>
-            <span style={s("font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6")}>Proces</span>
-          </div>
-          <h2 style={s("font:700 clamp(28px,3.2vw,38px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0 0 44px;text-align:center")}>
-            Kako poteka <span style={s("background:linear-gradient(transparent 58%,#FFB400 58%)")}>sodelovanje</span>?
-          </h2>
-          <div style={s("display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px")}>
-            {PROCES.map((k) => (
-              <div key={k.st} style={s("display:flex;flex-direction:column;gap:12px;border-top:3px solid #FFB400;background:#F5F6F8;border-radius:0 0 16px 16px;padding:22px 20px 24px")}>
-                <span style={s("font:700 15px 'Space Grotesk',sans-serif;color:#B08A00")}>{k.st}</span>
-                <span style={s("font:600 16.5px 'Space Grotesk',sans-serif;letter-spacing:-0.01em")}>{k.naslov}</span>
-                <span style={s("font:400 13.5px/1.6 'Instrument Sans',sans-serif;color:#47536B")}>{k.tekst}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SEKCIJA 7: ZAKAJ */}
-      <section style={s("background:#F5F6F8")}>
-        <div className="amx-2col" style={s("max-width:1200px;margin:0 auto;padding:88px 24px;display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center")}>
-          <div>
-            <div style={s("display:flex;align-items:center;gap:9px;margin-bottom:16px")}>
-              <span style={s("width:9px;height:9px;background:#FFB400;border-radius:2px")}></span>
-              <span style={s("font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6")}>Zakaj El-Janko Mont</span>
-            </div>
-            <h2 style={s("font:700 clamp(26px,3vw,36px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0 0 18px")}>Zakaj izbrati El-Janko Mont?</h2>
-            <p style={s("font:400 16px/1.7 'Instrument Sans',sans-serif;color:#47536B;margin:0")}>
-              Ker pri elektriki ni prostora za površno izvedbo. Naš cilj je, da so elektro dela narejena varno, pregledno in tako, da vam dolgoročno služijo brez skrbi.
-            </p>
-          </div>
-          <div className="amx-2col" style={s("display:grid;grid-template-columns:1fr 1fr;gap:12px")}>
-            {PREDNOSTI.map((p) => (
-              <div key={p} style={s("display:flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(2,8,23,.07);border-radius:13px;padding:16px 18px")}>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#B08A00" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none" }}><path d="M20 6L9 17l-5-5"></path></svg>
-                <span style={s("font:500 14.5px 'Instrument Sans',sans-serif;color:#020817")}>{p}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* GALERIJA: NAŠE DELO */}
-      <section style={s("background:#fff")}>
-        <div style={s("max-width:1200px;margin:0 auto;padding:88px 24px 0")}>
-          <div style={s("display:flex;align-items:center;gap:9px;margin-bottom:16px;justify-content:center")}>
-            <span style={s("width:9px;height:9px;background:#FFB400;border-radius:2px")}></span>
-            <span style={s("font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6")}>Galerija</span>
-          </div>
-          <h2 style={s("font:700 clamp(28px,3.2vw,38px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0 0 40px;text-align:center")}>
-            Naše delo <span style={s("background:linear-gradient(transparent 58%,#FFB400 58%)")}>v živo</span>
-          </h2>
-          <div className="amx-gallery" style={s("display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:16px;align-items:center")}>
-            <ImageSlot shape="rounded" radius={16} placeholder="Foto: ekipa na terenu" style={{ width: "100%", height: 300, display: "block" }} />
-            <ImageSlot shape="rounded" radius={16} placeholder="Foto: razvod kablov" style={{ width: "100%", height: 230, display: "block" }} />
-            <ImageSlot shape="rounded" radius={16} placeholder="Foto: električna omarica" style={{ width: "100%", height: 230, display: "block" }} />
-            <ImageSlot shape="rounded" radius={16} placeholder="Foto: montaža razsvetljave" style={{ width: "100%", height: 300, display: "block" }} />
-          </div>
-        </div>
-      </section>
-
-      {/* SEKCIJA 8: REFERENCE PREVIEW */}
-      <section style={s("background:#fff")}>
-        <div style={s("max-width:1200px;margin:0 auto;padding:88px 24px")}>
-          <div className="amx-2col" style={s("display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:36px")}>
-            <div>
-              <div style={s("display:flex;align-items:center;gap:9px;margin-bottom:16px")}>
-                <span style={s("width:9px;height:9px;background:#FFB400;border-radius:2px")}></span>
-                <span style={s("font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6")}>Reference</span>
-              </div>
-              <h2 style={s("font:700 clamp(26px,3vw,36px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0")}>Izvedeni projekti</h2>
-            </div>
-            <div>
-              <p style={s("font:400 15.5px/1.65 'Instrument Sans',sans-serif;color:#47536B;margin:0 0 18px")}>
-                Oglejte si primere izvedenih elektro del za domove, stanovanja, novogradnje in poslovne prostore. Reference prikazujejo način dela, natančnost izvedbe in raznolikost projektov.
-              </p>
-              <Link href="/reference" style={s("display:inline-flex;align-items:center;gap:8px;font:600 15px 'Instrument Sans',sans-serif;color:#020817;text-decoration:none;border-bottom:2px solid #FFB400;padding-bottom:3px")}>
-                Poglej reference
-                <Arrow size={14} />
-              </Link>
-            </div>
-          </div>
-          <div style={s("display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px")}>
-            <ImageSlot shape="rounded" radius={16} placeholder="Foto: urejena električna omarica" style={{ width: "100%", height: 240 }} />
-            <ImageSlot shape="rounded" radius={16} placeholder="Foto: montaža razsvetljave" style={{ width: "100%", height: 240 }} />
-            <ImageSlot shape="rounded" radius={16} placeholder="Foto: prenova elektroinštalacij" style={{ width: "100%", height: 240 }} />
-          </div>
-        </div>
-      </section>
-
-      {/* SEKCIJA 9: FAQ */}
-      <section style={s("background:#F5F6F8")}>
-        <div style={s("max-width:820px;margin:0 auto;padding:88px 24px")}>
-          <div style={s("display:flex;align-items:center;gap:9px;margin-bottom:16px;justify-content:center")}>
-            <span style={s("width:9px;height:9px;background:#FFB400;border-radius:2px")}></span>
-            <span style={s("font:600 12px 'Space Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A93A6")}>FAQ</span>
-          </div>
-          <h2 style={s("font:700 clamp(28px,3.2vw,38px)/1.12 'Space Grotesk',sans-serif;letter-spacing:-0.02em;margin:0 0 36px;text-align:center")}>Pogosta vprašanja</h2>
-          <div style={s("display:flex;flex-direction:column;gap:12px")}>
-            {FAQ.map((q) => (
-              <details key={q.vprasanje} style={s("background:#fff;border:1px solid rgba(2,8,23,.07);border-radius:14px;padding:0 22px")}>
-                <summary style={s("list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0;font:600 16px 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:#020817")}>
-                  {q.vprasanje}
-                  <span style={s("flex:none;width:26px;height:26px;border-radius:8px;background:#FFB400;display:flex;align-items:center;justify-content:center;font:600 16px 'Space Grotesk',sans-serif;color:#020817")}>+</span>
-                </summary>
-                <p style={s("font:400 15px/1.65 'Instrument Sans',sans-serif;color:#47536B;margin:0;padding:0 0 20px;max-width:640px")}>{q.odgovor}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ZAKLJUČNI CTA */}
-      <section style={s("background:#fff")}>
-        <div style={s("max-width:1200px;margin:0 auto;padding:0 24px 88px")}>
-          <div style={s("background:#020817;background-image:linear-gradient(rgba(2,8,23,.86),rgba(2,8,23,.9)),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),url('/generated/cta-electrical-bg.webp');background-size:cover,46px 46px,46px 46px,cover;background-position:center;border-radius:24px;padding:64px 32px;text-align:center;position:relative;overflow:hidden")}>
-            <div style={s("position:absolute;bottom:-180px;left:50%;transform:translateX(-50%);width:600px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(255,201,0,.12),transparent 65%)")}></div>
-            <div style={s("position:relative;display:flex;flex-direction:column;align-items:center;gap:18px")}>
-              <h2 style={s("font:700 clamp(28px,3.4vw,42px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-0.02em;color:#fff;margin:0;max-width:640px")}>
-                Potrebujete električarja v Mariboru ali okolici?
-              </h2>
-              <p style={s("font:400 16.5px/1.65 'Instrument Sans',sans-serif;color:rgba(255,255,255,.72);margin:0;max-width:540px")}>
-                Pošljite povpraševanje in nam povejte, kaj želite urediti. Pripravili bomo predlog rešitve in se dogovorili za naslednji korak.
-              </p>
-              <div style={s("display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:10px")}>
-                <a href="#povprasevanje" className="hv-bg-yellow" style={s("display:inline-flex;align-items:center;gap:8px;background:#FFB400;color:#020817;font:600 15.5px 'Instrument Sans',sans-serif;padding:15px 28px;border-radius:12px;text-decoration:none")}>
-                  Pošlji povpraševanje
-                </a>
-                <a href={`tel:${TELEFON}`} className="hv-border-strong" style={s("display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(255,255,255,.28);color:#fff;font:600 15.5px 'Instrument Sans',sans-serif;padding:15px 28px;border-radius:12px;text-decoration:none")}>
-                  Pokliči zdaj
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* MARQUEE CTA TRAK */}
-      <a href="#povprasevanje" style={s("display:block;background:#FFB400;overflow:hidden;padding:18px 0;text-decoration:none")}>
-        <div style={s("display:flex;width:max-content;animation:amxMarquee 34s linear infinite;gap:0")}>
-          {[0, 1].map((half) => (
-            <div key={half} style={s("display:flex;gap:44px;padding-right:44px")}>
-              {MARQUEE_RUN.map((text, index) => (
-                <span key={`${half}-${text}-${index}`} style={s("display:flex;align-items:center;gap:16px;font:700 21px 'Space Grotesk',sans-serif;letter-spacing:-0.01em;color:#020817;white-space:nowrap")}>
-                  {text}
-                  <span aria-hidden="true" style={s("font:700 20px 'Space Grotesk',sans-serif;color:#020817")}>∞</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </a>
-
-      <Footer />
-      <MobileCtaBar ctaHref="#povprasevanje" />
+      <SiteFooter ctaHref="#povprasevanje" />
+      <CtaBar ctaHref="#povprasevanje" />
     </>
   );
 }

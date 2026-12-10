@@ -1,4 +1,47 @@
+export const NAME = "El Janko Mont";
 export const TELEFON = "040 536 395";
+export const TEL_HREF = "tel:+38640536395";
 export const EMAIL = "info@elektro-lab.si";
 export const NASLOV = "Maribor";
 export const SITE_URL = "https://www.elektro-lab.si";
+export const TELEFON_INTL = "+38640536395";
+
+export const OBMOCJA = [
+  "Maribor",
+  "Ruše",
+  "Hoče",
+  "Pesnica",
+  "Duplek",
+  "Lenart",
+  "Slovenska Bistrica",
+];
+
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+
+export const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ElectricalContractor",
+  "@id": BUSINESS_ID,
+  name: NAME,
+  url: SITE_URL,
+  logo: `${SITE_URL}/brand/el-janko-mont-stacked.png`,
+  image: `${SITE_URL}/opengraph-image.jpg`,
+  telephone: TELEFON_INTL,
+  email: EMAIL,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: NASLOV,
+    addressCountry: "SI",
+  },
+  areaServed: OBMOCJA.map((name) => ({ "@type": "City", name })),
+  knowsAbout: [
+    "Elektroinštalacije",
+    "Prenova elektroinštalacij",
+    "Električne polnilnice",
+    "Meritve elektroinštalacij",
+    "Električne omarice",
+    "Razsvetljava",
+    "Pametne inštalacije",
+    "Elektro vzdrževanje",
+  ],
+};

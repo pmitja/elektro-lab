@@ -1,0 +1,121 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-f147740735.jpg",
+   "files": [
+    "photo-f147740735-500.jpg",
+    "photo-f147740735-960.jpg",
+    "photo-f147740735.jpg"
+   ],
+   "id": "f147740735",
+   "alt": "Electrician at work (2)",
+   "by": "Sid Mbog",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_at_work_(2).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f92665549-960.jpg",
+   "files": [
+    "photo-f92665549-500.jpg",
+    "photo-f92665549-960.jpg"
+   ],
+   "id": "f92665549",
+   "alt": "Electrician - Flickr - garryknight",
+   "by": "Garry Knight from London, England",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_-_Flickr_-_garryknight.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f56229093-960.jpg",
+   "files": [
+    "photo-f56229093-500.jpg",
+    "photo-f56229093-960.jpg"
+   ],
+   "id": "f56229093",
+   "alt": "Electrician Mike Hughes Installing Meter Base",
+   "by": "Team Massachusetts 4D Home",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrician_Mike_Hughes_Installing_Meter_Base.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f198533990.jpg",
+   "files": [
+    "photo-f198533990-500.jpg",
+    "photo-f198533990-960.jpg",
+    "photo-f198533990.jpg"
+   ],
+   "id": "f198533990",
+   "alt": "Electrical panel with exposed wiring in a residential setting",
+   "by": "Shixart1985",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Electrical_panel_with_exposed_wiring_in_a_residential_setting.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f124207655.jpg",
+   "files": [
+    "photo-f124207655-500.jpg",
+    "photo-f124207655-960.jpg",
+    "photo-f124207655.jpg"
+   ],
+   "id": "f124207655",
+   "alt": "Single phase electrical panel for apartment",
+   "by": "Dmitry G",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Single_phase_electrical_panel_for_apartment.JPG",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f127342944-960.jpg",
+   "files": [
+    "photo-f127342944-500.jpg",
+    "photo-f127342944-960.jpg"
+   ],
+   "id": "f127342944",
+   "alt": "Electric vehicle charging stations in Stuttgart 1X7A6287",
+   "by": "Alexander Migl",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Electric_vehicle_charging_stations_in_Stuttgart_1X7A6287.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f51376567-960.jpg",
+   "files": [
+    "photo-f51376567-500.jpg",
+    "photo-f51376567-960.jpg"
+   ],
+   "id": "f51376567",
+   "alt": "Cable tray with cables",
+   "by": "Santeri Viinamäki",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Cable_tray_with_cables.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f138696529.jpg",
+   "files": [
+    "photo-f138696529-500.jpg",
+    "photo-f138696529-960.jpg",
+    "photo-f138696529.jpg"
+   ],
+   "id": "f138696529",
+   "alt": "Small-outline Schuko socket module 05(DXO)",
+   "by": "Retired electrician",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Small-outline_Schuko_socket_module_05(DXO).jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}
