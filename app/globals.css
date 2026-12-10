@@ -428,7 +428,7 @@ a {
   top: calc(100% + 15px);
   left: 0;
   z-index: 2;
-  width: 260px;
+  width: 560px;
   padding: 10px;
   border-radius: 18px;
   background: rgba(11, 23, 48, 0.97);
@@ -472,7 +472,8 @@ a {
 
 .nav-drop__panel ul {
   display: grid;
-  gap: 2px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -480,9 +481,10 @@ a {
 
 .site-nav .nav-drop__panel a {
   display: flex;
+  gap: 12px;
   width: 100%;
   min-height: 0;
-  padding: 10px 12px;
+  padding: 8px 10px;
   border-radius: 10px;
   color: rgba(255, 255, 255, 0.6);
   font-size: 14px;
@@ -498,6 +500,27 @@ a {
 .site-nav .nav-drop__panel a[aria-current="page"] {
   background: transparent;
   color: var(--amber);
+}
+
+.nav-drop__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--amber);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.site-nav .nav-drop__panel a:hover .nav-drop__icon,
+.site-nav .nav-drop__panel a:focus-visible .nav-drop__icon,
+.site-nav .nav-drop__panel a[aria-current="page"] .nav-drop__icon {
+  background: var(--amber);
+  color: var(--navy);
 }
 
 .site-header__actions {

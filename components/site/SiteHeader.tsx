@@ -99,15 +99,18 @@ export default function SiteHeader({
                   </Link>
                   <div className="nav-drop__panel">
                     <ul>
-                      {SERVICE_NAV.map((sv) => {
-                        const href = serviceHref(sv.slug);
+                      {SERVICE_NAV.map(({ slug, label, Icon }) => {
+                        const href = serviceHref(slug);
                         return (
-                          <li key={sv.slug}>
+                          <li key={slug}>
                             <Link
                               href={href}
                               aria-current={pathname === href ? "page" : undefined}
                             >
-                              {sv.label}
+                              <span className="nav-drop__icon" aria-hidden="true">
+                                <Icon size={16} strokeWidth={2} />
+                              </span>
+                              <span>{label}</span>
                             </Link>
                           </li>
                         );
