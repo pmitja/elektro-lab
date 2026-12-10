@@ -68,13 +68,13 @@ export const SERVICES: ServicePage[] = [
     short: "Elektroinštalacije",
     teaser:
       "Izvedba elektroinštalacij za hiše, stanovanja, novogradnje, adaptacije in poslovne prostore.",
-    related: ["pametne-instalacije", "razsvetljava", "meritve"],
+    related: ["pametne-instalacije", "razsvetljava", "prenova-elektroinstalacij"],
     title: "Elektroinštalacije za novogradnje in adaptacije Maribor",
     description:
-      "Elektroinštalacije za novogradnje, adaptacije in poslovne prostore v Mariboru in okolici. Od grobih del in omarice do fine montaže, meritev in dokumentacije za tehnični pregled.",
+      "Elektroinštalacije za novogradnje, adaptacije in poslovne prostore v Mariboru in okolici. Od grobih del in omarice do fine montaže in sheme omarice.",
     h1: { before: "Elektroinštalacije za ", accent: "novogradnje", after: " v Mariboru" },
     heroText:
-      "Celotna elektroinštalacija za hišo, stanovanje ali poslovni prostor v Mariboru in okolici. Od grobih del pred ometi do zadnjega stikala, meritev in poročila za tehnični pregled.",
+      "Celotna elektroinštalacija za hišo, stanovanje ali poslovni prostor v Mariboru in okolici. Od grobih del pred ometi do zadnjega stikala in označene omarice.",
     heroAlt: "Električne cevi in doze v opečnem zidu novogradnje",
     statement:
       "Elektroinštalacija se v novogradnji naredi enkrat in ostane v zidu desetletja. Kar ni predvideno pred ometi, se kasneje doda z vidnimi kanali ali z rušenjem, zato se največ odloči na začetku.",
@@ -127,7 +127,7 @@ export const SERVICES: ServicePage[] = [
         "Ločeni tokokrogi za kuhinjo, kopalnico, toplotno črpalko in klimo",
         "Priprava za polnilnico, sončno elektrarno in pametno hišo",
         "Fina montaža vtičnic, stikal in svetil po pleskanju",
-        "Meritve in poročilo o meritvah za tehnični pregled",
+        "Preizkus delovanja, označena omarica in shema tokokrogov",
       ],
     },
     steps: [
@@ -148,8 +148,8 @@ export const SERVICES: ServicePage[] = [
         tekst: "Po pleskanju namestimo vtičnice, stikala in svetila ter uredimo omarico.",
       },
       {
-        naslov: "Meritve in dokumentacija",
-        tekst: "Izmerimo vse tokokroge in predamo poročilo o meritvah ter shemo omarice.",
+        naslov: "Preizkus in predaja",
+        tekst: "Preizkusimo vse tokokroge in FID stikala, označimo omarico in predamo shemo.",
       },
     ],
     prep: {
@@ -177,10 +177,6 @@ export const SERVICES: ServicePage[] = [
       {
         q: "Kaj vpliva na ceno elektroinštalacije?",
         a: "Velikost objekta, število vtičnic, svetilnih mest in tokokrogov, izbrana oprema in morebitni pametni sistemi. Zato ceno podamo po pregledu projekta ali tlorisa.",
-      },
-      {
-        q: "Ali poskrbite tudi za meritve za tehnični pregled?",
-        a: "Da. Po zaključku izvedemo meritve in predamo poročilo o meritvah, ki je del dokumentacije za tehnični pregled.",
       },
     ],
     contactTitle: { before: "Gradite ali prenavljate v ", accent: "Mariboru", after: " ali okolici?" },
@@ -251,7 +247,7 @@ export const SERVICES: ServicePage[] = [
         "Zunanje vtičnice in svetila, primerna za vlago",
         "Kopalniška inštalacija z dodatno zaščito in izenačitvijo potencialov",
         "Dopolnitev omarice z novimi odklopniki in FID stikali",
-        "Preizkus delovanja in meritve novih tokokrogov",
+        "Preizkus delovanja novih tokokrogov",
       ],
     },
     steps: [
@@ -312,7 +308,7 @@ export const SERVICES: ServicePage[] = [
     short: "Industrijske inštalacije",
     teaser:
       "Zanesljive električne inštalacije za delavnice, poslovne prostore in industrijske objekte.",
-    related: ["elektro-vzdrzevanje", "meritve", "razsvetljava"],
+    related: ["elektro-vzdrzevanje", "elektro-omarice", "razsvetljava"],
     title: "Industrijske električne inštalacije Maribor",
     description:
       "Industrijske električne inštalacije v Mariboru in okolici: napajanje strojev, kabelske trase, razdelilne omarice in razsvetljava za delavnice, hale in skladišča.",
@@ -371,7 +367,7 @@ export const SERVICES: ServicePage[] = [
         "Industrijske vtičnice in priključna mesta za opremo",
         "Razsvetljava hal, skladišč in delovnih površin",
         "Prenapetostna zaščita in ozemljitve",
-        "Meritve in dokumentacija izvedenega stanja",
+        "Sheme omaric in označeni tokokrogi",
       ],
     },
     steps: [
@@ -392,8 +388,8 @@ export const SERVICES: ServicePage[] = [
         tekst: "Priklopimo stroje in opremo ter preverimo delovanje pod obremenitvijo.",
       },
       {
-        naslov: "Meritve in dokumentacija",
-        tekst: "Predamo poročilo o meritvah in sheme omaric.",
+        naslov: "Predaja in dokumentacija",
+        tekst: "Predamo sheme omaric z označenimi tokokrogi.",
       },
     ],
     prep: {
@@ -416,7 +412,7 @@ export const SERVICES: ServicePage[] = [
       },
       {
         q: "Kakšno dokumentacijo dobimo?",
-        a: "Poročilo o meritvah in sheme omaric z označenimi tokokrogi. To potrebujete za vzdrževanje, zavarovalnico in kasnejše predelave.",
+        a: "Sheme omaric z označenimi tokokrogi. To potrebujete za vzdrževanje, zavarovalnico in kasnejše predelave.",
       },
       {
         q: "Ali izvajate tudi redno vzdrževanje?",
@@ -426,138 +422,13 @@ export const SERVICES: ServicePage[] = [
     contactTitle: { before: "Potrebujete električarja za podjetje v ", accent: "Mariboru", after: "?" },
   },
   {
-    slug: "polnilnice",
-    formLabel: "Električne polnilnice",
-    name: "Montaža električnih polnilnic",
-    short: "Električne polnilnice",
-    teaser:
-      "Montaža električnih polnilnic za domove, podjetja in večstanovanjske objekte.",
-    related: ["elektro-omarice", "hisne-instalacije", "pametne-instalacije"],
-    title: "Montaža polnilnice za električni avto Maribor",
-    description:
-      "Montaža domače polnilnice za električni avto v Mariboru in okolici. Preverimo priključno moč, izberemo zaščito, položimo napeljavo in priklopimo polnilnico.",
-    h1: { before: "Polnilnica za ", accent: "električni", after: " avto v Mariboru" },
-    heroText:
-      "Domača ali poslovna polnilnica v Mariboru in okolici. Preverimo, koliko moči imate na voljo, predlagamo pravo polnilnico in zaščito ter jo varno priklopimo na vašo inštalacijo.",
-    heroAlt: "Stenska polnilnica za električni avto v garaži",
-    statement:
-      "Polnilnica je največji stalni porabnik v hiši. Avto ure in ure vleče polno moč, zato mora biti napeljava dimenzionirana zanj, zaščita pa prilagojena enosmernim tokovom, ki jih navadno FID stikalo ne zazna.",
-    photos: [
-      {
-        src: "/generated/services/polnilnice.jpg",
-        alt: "Polnilne postaje za električna vozila na parkirišču",
-        subject: "row of electric vehicle chargers",
-        source: "illustration",
-      },
-      {
-        src: PHOTOS.evChargers,
-        alt: "Polnilnica za električni avto, priključena na stensko napeljavo",
-        subject: "electric vehicle chargers",
-      },
-    ],
-    when: {
-      title: { before: "Kdaj se odločiti za ", accent: "domačo", after: " polnilnico?" },
-      lead: "Polnjenje iz navadne vtičnice je počasno in za inštalacijo, ki ni narejena za dolgotrajno polno obremenitev, tvegano.",
-      items: [
-        {
-          naslov: "Kupili ste električni ali hibridni avto",
-          tekst: "Polnilnica 11 kW avto čez noč napolni od skoraj praznega do polnega. Iz šuko vtičnice traja to več kot dan.",
-          icon: "car",
-        },
-        {
-          naslov: "Gradite ali prenavljate hišo",
-          tekst: "Kabel do garaže ali dovoza je najceneje položiti zdaj, tudi če polnilnice še ne kupite.",
-          icon: "home",
-        },
-        {
-          naslov: "Podjetje s službenimi vozili",
-          tekst: "Več polnilnic na parkirišču, porazdelitev moči med njimi in ločeno merjenje porabe.",
-          icon: "building",
-        },
-        {
-          naslov: "Polnilnica v večstanovanjski stavbi",
-          tekst: "Pomagamo pri tehnični rešitvi za skupno garažo ali parkirno mesto, ki jo predstavite upravniku in solastnikom.",
-          icon: "layers",
-        },
-      ],
-    },
-    includes: {
-      title: { before: "Kaj vključuje ", accent: "montaža", after: "?" },
-      lead: "Polnilnico lahko kupite sami ali jo izberemo skupaj. V obeh primerih poskrbimo za vse od omarice do parkirnega mesta.",
-      items: [
-        "Pregled obstoječe priključne moči, omarice in trase do parkirnega mesta",
-        "Svetovanje pri izbiri: enofazna ali trifazna, 7,4 ali 11 kW, s kablom ali vtičnico tipa 2",
-        "Polaganje ustrezno dimenzioniranega kabla v zid, kanal ali zemljo",
-        "Ločen tokokrog z instalacijskim odklopnikom in FID stikalom, primernim za polnilnice",
-        "Montaža polnilnice na steno ali stebriček in priklop",
-        "Nastavitev polnilnice, povezava z aplikacijo in omejitev moči po potrebi",
-        "Preizkus delovanja in meritve novega tokokroga",
-      ],
-    },
-    steps: [
-      {
-        naslov: "Pošljete fotografije",
-        tekst: "Fotografija omarice, mesta za polnilnico in podatek o priključni moči iz računa za elektriko.",
-      },
-      {
-        naslov: "Ocenimo izvedljivost",
-        tekst: "Preverimo, ali moč zadošča in kako dolga bo trasa. Po potrebi se dogovorimo za ogled.",
-      },
-      {
-        naslov: "Pripravimo ponudbo",
-        tekst: "Ponudba navede polnilnico, kabel, zaščito in delo, tako da veste, kaj plačate.",
-      },
-      {
-        naslov: "Montaža in priklop",
-        tekst: "Običajna montaža v hiši je opravljena v enem dnevu.",
-      },
-      {
-        naslov: "Preizkus in predaja",
-        tekst: "Izmerimo tokokrog, preizkusimo polnjenje in pokažemo uporabo aplikacije.",
-      },
-    ],
-    prep: {
-      title: "Kaj pripravite pred povpraševanjem",
-      items: [
-        "Priključno moč (piše na računu za elektriko, npr. 3 × 20 A ali 3 × 25 A)",
-        "Fotografijo električne omarice z odprtimi vratci",
-        "Fotografijo mesta, kjer naj stoji polnilnica",
-        "Približno razdaljo od omarice do parkirnega mesta",
-        "Model avtomobila, če ga že imate",
-      ],
-    },
-    faq: [
-      {
-        q: "Kakšno polnilnico potrebujem za hišo?",
-        a: "Za večino hiš je primerna trifazna polnilnica 11 kW. Če imate enofazni priključek ali avto polni samo enofazno, zadošča 7,4 kW. Odločitev je odvisna od priključne moči in od tega, koliko kilometrov dnevno prevozite.",
-      },
-      {
-        q: "Ali moram povečati priključno moč?",
-        a: "Ne nujno. Pri priključku 3 × 20 A ali več je polnilnica 11 kW običajno izvedljiva, če nastavimo omejitev ali dinamično prilagajanje moči. Povečanje se splača, kadar hkrati teče več velikih porabnikov, na primer toplotna črpalka in kuhalna plošča.",
-      },
-      {
-        q: "Ali lahko polnilnico kupim sam?",
-        a: "Da. Pred nakupom nam pošljite model, da preverimo, ali ustreza vašemu priključku in ali ima vgrajeno zaščito pred enosmernim okvarnim tokom. To vpliva na izbiro FID stikala v omarici.",
-      },
-      {
-        q: "Koliko časa traja montaža?",
-        a: "Montaža v hiši, kjer je omarica blizu garaže, je narejena v nekaj urah. Če je treba kabel položiti v zemljo ali skozi več prostorov, traja dan ali dva.",
-      },
-      {
-        q: "Ali obstajajo subvencije za domačo polnilnico?",
-        a: "Pogoji in razpisi se spreminjajo. Pred nakupom preverite aktualne pozive Eko sklada. Na zahtevo pripravimo račun in opis izvedbe, ki ju razpis običajno zahteva.",
-      },
-    ],
-    contactTitle: { before: "Potrebujete polnilnico v ", accent: "Mariboru", after: " ali okolici?" },
-  },
-  {
     slug: "prenova-elektroinstalacij",
     formLabel: "Prenova elektroinštalacij",
     name: "Prenova elektroinštalacij",
     short: "Prenova elektroinštalacij",
     teaser:
       "Zamenjava in posodobitev starih inštalacij za varnejšo, preglednejšo in bolj zanesljivo uporabo.",
-    related: ["elektro-omarice", "meritve", "elektroinstalacije"],
+    related: ["elektro-omarice", "hisne-instalacije", "elektroinstalacije"],
     title: "Prenova elektroinštalacij Maribor",
     description:
       "Prenova starih elektroinštalacij v hišah in stanovanjih v Mariboru in okolici. Zamenjava aluminijaste napeljave, omarice, varovalk in dodatni tokokrogi.",
@@ -610,13 +481,13 @@ export const SERVICES: ServicePage[] = [
       title: { before: "Kaj vključuje ", accent: "prenova", after: "?" },
       lead: "Obseg prilagodimo stanju in proračunu. Včasih zadošča nova omarica in nekaj tokokrogov, včasih je smiselna zamenjava vsega.",
       items: [
-        "Pregled obstoječe napeljave in meritve, preden predlagamo obseg",
+        "Pregled obstoječe napeljave, preden predlagamo obseg",
         "Načrt razporeditve vtičnic, stikal, luči in tokokrogov po prostorih",
         "Zamenjava aluminijastih in dvožilnih vodnikov z bakrenimi s zaščitnim vodnikom",
         "Nova razdelilna omarica z odklopniki, FID stikali in prenapetostno zaščito",
         "Ločeni tokokrogi za kuhinjo, kopalnico, klimo in druge večje porabnike",
         "Priprava za kasnejšo polnilnico, pametno hišo ali sončno elektrarno",
-        "Končne meritve in poročilo o meritvah za novo inštalacijo",
+        "Preizkus delovanja, označena omarica in shema tokokrogov",
       ],
     },
     steps: [
@@ -637,8 +508,8 @@ export const SERVICES: ServicePage[] = [
         tekst: "Po pleskanju namestimo vtičnice, stikala, svetila in uredimo omarico.",
       },
       {
-        naslov: "Meritve in predaja",
-        tekst: "Izmerimo vse tokokroge, označimo omarico in predamo poročilo o meritvah.",
+        naslov: "Preizkus in predaja",
+        tekst: "Preizkusimo vse tokokroge, označimo omarico in predamo shemo.",
       },
     ],
     prep: {
@@ -665,11 +536,11 @@ export const SERVICES: ServicePage[] = [
       },
       {
         q: "Je aluminijasta napeljava nevarna?",
-        a: "Aluminij se pri segrevanju bolj razteza kot baker, zato se spoji sčasoma zrahljajo in grejejo. Če jo imate, priporočamo vsaj pregled spojev in meritve, dolgoročno pa zamenjavo.",
+        a: "Aluminij se pri segrevanju bolj razteza kot baker, zato se spoji sčasoma zrahljajo in grejejo. Če jo imate, priporočamo vsaj pregled spojev, dolgoročno pa zamenjavo.",
       },
       {
         q: "Ali dobim po prenovi kakšno dokumentacijo?",
-        a: "Da. Po zaključku predamo poročilo o meritvah in shemo omarice z označenimi tokokrogi. To boste potrebovali pri zavarovalnici, prodaji ali kasnejših posegih.",
+        a: "Da. Po zaključku predamo shemo omarice z označenimi tokokrogi. To boste potrebovali pri zavarovalnici, prodaji ali kasnejših posegih.",
       },
     ],
     contactTitle: { before: "Načrtujete prenovo v ", accent: "Mariboru", after: " ali okolici?" },
@@ -681,13 +552,13 @@ export const SERVICES: ServicePage[] = [
     short: "Električne omarice",
     teaser:
       "Ureditev, menjava, montaža in nadgradnja električnih omaric ter varovalk.",
-    related: ["prenova-elektroinstalacij", "meritve", "polnilnice"],
+    related: ["prenova-elektroinstalacij", "hisne-instalacije", "vticnice-stikala-varovalke"],
     title: "Zamenjava električne omarice in varovalk Maribor",
     description:
       "Zamenjava in nadgradnja električnih omaric v Mariboru in okolici. Avtomatski odklopniki namesto taljivih varovalk, FID stikalo, prenapetostna zaščita in označeni tokokrogi.",
     h1: { before: "Zamenjava ", accent: "električne", after: " omarice v Mariboru" },
     heroText:
-      "Zamenjamo staro omarico s taljivimi varovalkami ali dopolnimo obstoječo z novimi tokokrogi in zaščito. V Mariboru in okolici, z meritvami in označenimi tokokrogi.",
+      "Zamenjamo staro omarico s taljivimi varovalkami ali dopolnimo obstoječo z novimi tokokrogi in zaščito. V Mariboru in okolici, z označenimi tokokrogi.",
     heroAlt: "Razdelilna omarica z vrstami inštalacijskih odklopnikov",
     statement:
       "Omarica je srce inštalacije. V njej je zaščita, ki ob okvari izklopi tokokrog in ob uhajanju toka prepreči električni udar. V starih omaricah te zaščite pogosto ni ali ne deluje več, kot bi morala.",
@@ -740,7 +611,7 @@ export const SERVICES: ServicePage[] = [
         "FID stikala, razdeljena po skupinah tokokrogov",
         "Prenapetostna zaščita",
         "Označitev tokokrogov in shema omarice",
-        "Meritve po zamenjavi",
+        "Preizkus delovanja in FID stikal po zamenjavi",
       ],
     },
     steps: [
@@ -761,8 +632,8 @@ export const SERVICES: ServicePage[] = [
         tekst: "Odstranimo staro omarico, namestimo novo in prevežemo tokokroge.",
       },
       {
-        naslov: "Meritve in shema",
-        tekst: "Izmerimo tokokroge, preizkusimo FID in predamo shemo.",
+        naslov: "Preizkus in shema",
+        tekst: "Preizkusimo tokokroge in FID stikala ter predamo shemo.",
       },
     ],
     prep: {
@@ -797,130 +668,6 @@ export const SERVICES: ServicePage[] = [
       },
     ],
     contactTitle: { before: "Stara omarica v ", accent: "Mariboru", after: " ali okolici?" },
-  },
-  {
-    slug: "meritve",
-    formLabel: "Meritve elektroinštalacij",
-    name: "Meritve elektroinštalacij",
-    short: "Meritve elektroinštalacij",
-    teaser:
-      "Izvajanje meritev za preverjanje varnosti, ustreznosti in pravilnega delovanja elektroinštalacij.",
-    related: ["prenova-elektroinstalacij", "elektro-vzdrzevanje", "elektro-omarice"],
-    title: "Meritve elektroinštalacij Maribor",
-    description:
-      "Meritve elektroinštalacij v Mariboru in okolici: izolacijska upornost, zaščitni vodnik, impedanca zanke in FID stikala. Poročilo o meritvah za tehnični pregled, prodajo ali zavarovalnico.",
-    h1: { before: "Meritve ", accent: "elektroinštalacij", after: " v Mariboru" },
-    heroText:
-      "Meritve elektroinštalacij za hiše, stanovanja in poslovne prostore v Mariboru in okolici. Preverimo, ali vas inštalacija ščiti tako, kot mora, in pripravimo poročilo o meritvah.",
-    heroAlt: "Merilne sonde na sponkah razdelilne omarice med meritvami",
-    statement:
-      "Inštalacija lahko leta deluje brez težav in vseeno ne ščiti. Če FID stikalo ne izklopi dovolj hitro ali zaščitni vodnik ni sklenjen, se to pokaže šele ob okvari. Meritve to pokažejo prej.",
-    photos: [
-      {
-        src: "/generated/services/meritve.jpg",
-        alt: "Merilni instrument za meritve elektroinštalacij",
-        subject: "multimeter",
-        source: "illustration",
-      },
-      {
-        src: PHOTOS.breakerPanel,
-        alt: "Razdelilna omarica z odklopniki, pripravljena za meritve",
-        subject: "wired breaker panel",
-      },
-    ],
-    when: {
-      title: { before: "Kdaj potrebujete ", accent: "meritve", after: "?" },
-      lead: "Meritve so obvezne po vsaki novi ali prenovljeni inštalaciji, koristne pa tudi, ko o stanju napeljave ne veste dovolj.",
-      items: [
-        {
-          naslov: "Nova gradnja ali tehnični pregled",
-          tekst: "Poročilo o meritvah je del dokumentacije za uporabo objekta in za priklop pri distributerju.",
-          icon: "file",
-        },
-        {
-          naslov: "Prodaja ali nakup nepremičnine",
-          tekst: "Kupec ve, kaj kupuje, prodajalec pa ima dokaz o stanju inštalacije.",
-          icon: "key",
-        },
-        {
-          naslov: "Zavarovalnica ali najemnik",
-          tekst: "Zavarovalnice in najemniki poslovnih prostorov pogosto zahtevajo veljavno poročilo.",
-          icon: "shield",
-        },
-        {
-          naslov: "Periodični pregled v podjetju",
-          tekst: "Poslovni in delovni prostori morajo inštalacije redno preverjati. Pripravimo urnik pregledov.",
-          icon: "building",
-        },
-      ],
-    },
-    includes: {
-      title: { before: "Kaj ", accent: "izmerimo", after: "?" },
-      lead: "Meritve izvajamo z umerjenim instrumentom po standardu za nizkonapetostne inštalacije. Rezultate vpišemo v poročilo po tokokrogih.",
-      items: [
-        "Vizualni pregled omarice, vtičnic, spojev in označb",
-        "Neprekinjenost zaščitnega vodnika in izenačitve potencialov",
-        "Izolacijska upornost med vodniki",
-        "Impedanca okvarne zanke in kratkostični tok",
-        "Delovanje in izklopni čas FID stikal",
-        "Upornost ozemljitve, kjer je potrebna",
-        "Preverjanje faznega zaporedja na trifaznih tokokrogih",
-      ],
-    },
-    steps: [
-      {
-        naslov: "Dogovor o obsegu",
-        tekst: "Poveste, za kaj potrebujete meritve in kako velik je objekt.",
-      },
-      {
-        naslov: "Termin",
-        tekst: "Ob meritvah bo elektrika po tokokrogih za kratek čas izklopljena.",
-      },
-      {
-        naslov: "Pregled in meritve",
-        tekst: "Za hišo ali stanovanje traja to običajno nekaj ur.",
-      },
-      {
-        naslov: "Poročilo",
-        tekst: "Poročilo o meritvah z rezultati po tokokrogih prejmete v nekaj dneh.",
-      },
-      {
-        naslov: "Odprava napak",
-        tekst: "Če meritve pokažejo pomanjkljivosti, jih lahko odpravimo in ponovno izmerimo.",
-      },
-    ],
-    prep: {
-      title: "Kako se pripravite na meritve",
-      items: [
-        "Zagotovite dostop do omarice in vseh prostorov",
-        "Izklopite in shranite podatke na računalnikih, ki bodo za kratek čas brez elektrike",
-        "Pripravite prejšnje poročilo o meritvah in načrt inštalacije, če ju imate",
-        "V podjetju nas opozorite na naprave, ki jih ne smemo izklopiti",
-      ],
-    },
-    faq: [
-      {
-        q: "Kako pogosto je treba izvajati meritve?",
-        a: "Po vsaki novi gradnji, prenovi ali večji spremembi inštalacije. Za poslovne in delovne prostore predpisi določajo periodične preglede. Za stanovanjske stavbe jih priporočamo ob prodaji, nakupu ali ko inštalacija ni bila pregledana več let.",
-      },
-      {
-        q: "Kaj dobim po meritvah?",
-        a: "Poročilo o meritvah z opisom objekta, uporabljenim instrumentom, rezultati za vsak tokokrog in oceno, ali inštalacija ustreza. Poročilo podpiše izvajalec meritev.",
-      },
-      {
-        q: "Ali lahko merite inštalacijo, ki jo je naredil nekdo drug?",
-        a: "Da. Meritve so neodvisne od izvajalca inštalacije. Če najdemo napake, jih opišemo v poročilu, odpravo pa lahko izvedemo mi ali prvotni izvajalec.",
-      },
-      {
-        q: "Koliko časa traja meritev za hišo?",
-        a: "Za stanovanje ali manjšo hišo nekaj ur. Večji objekti in poslovni prostori z veliko tokokrogi lahko trajajo dan ali več.",
-      },
-      {
-        q: "Kaj, če meritve ne uspejo?",
-        a: "V poročilu označimo tokokroge, ki ne ustrezajo, in razložimo, zakaj. Pogosti vzroki so prekinjen zaščitni vodnik, slaba izolacija ali FID stikalo, ki ne izklopi pravočasno.",
-      },
-    ],
-    contactTitle: { before: "Potrebujete meritve v ", accent: "Mariboru", after: " ali okolici?" },
   },
   {
     slug: "razsvetljava",
@@ -1050,7 +797,7 @@ export const SERVICES: ServicePage[] = [
     short: "Pametne inštalacije",
     teaser:
       "Sodobne elektro rešitve za več udobja, boljši nadzor in učinkovitejše upravljanje prostora.",
-    related: ["elektroinstalacije", "razsvetljava", "polnilnice"],
+    related: ["elektroinstalacije", "razsvetljava", "hisne-instalacije"],
     title: "Pametne inštalacije in pametna hiša Maribor",
     description:
       "Pametne elektroinštalacije v Mariboru in okolici: upravljanje luči, senčil in ogrevanja, merjenje porabe in nadzor na daljavo. Žične rešitve za novogradnje, brezžične za prenove.",
@@ -1291,13 +1038,13 @@ export const SERVICES: ServicePage[] = [
     short: "Elektro vzdrževanje",
     teaser:
       "Redno in občasno elektro vzdrževanje za podjetja, poslovne prostore in večje objekte.",
-    related: ["meritve", "industrijske-instalacije", "razsvetljava"],
+    related: ["elektro-omarice", "industrijske-instalacije", "razsvetljava"],
     title: "Elektro vzdrževanje za podjetja Maribor",
     description:
-      "Redno in občasno elektro vzdrževanje za podjetja, poslovne prostore in večstanovanjske stavbe v Mariboru in okolici. Pregledi, periodične meritve in odprava napak.",
+      "Redno in občasno elektro vzdrževanje za podjetja, poslovne prostore in večstanovanjske stavbe v Mariboru in okolici. Pregledi, preventivna dela in odprava napak.",
     h1: { before: "Elektro ", accent: "vzdrževanje", after: " v Mariboru" },
     heroText:
-      "Redno in občasno vzdrževanje elektroinštalacij za podjetja, poslovne prostore in večstanovanjske stavbe v Mariboru in okolici. Pregledi, meritve, odprava napak in evidenca del.",
+      "Redno in občasno vzdrževanje elektroinštalacij za podjetja, poslovne prostore in večstanovanjske stavbe v Mariboru in okolici. Pregledi, odprava napak in evidenca del.",
     heroAlt: "Električar pregleduje stikališče v poslovnem objektu",
     statement:
       "Pri vzdrževanju je cilj, da se napaka odkrije na pregledu, ne takrat, ko obstane proizvodnja ali ugasne blagajna. Redni pregledi so cenejši od nujnih posredovanj.",
@@ -1346,7 +1093,6 @@ export const SERVICES: ServicePage[] = [
       items: [
         "Redni pregledi omaric, spojev in priključnih mest",
         "Preizkus FID stikal in zasilne razsvetljave",
-        "Periodične meritve elektroinštalacij",
         "Menjava svetil, vtičnic, stikal in odklopnikov",
         "Odprava napak in manjše predelave",
         "Priklop nove opreme",
@@ -1364,7 +1110,7 @@ export const SERVICES: ServicePage[] = [
       },
       {
         naslov: "Redni obiski",
-        tekst: "Pregledi in meritve po dogovorjenem urniku.",
+        tekst: "Pregledi in preventivna dela po dogovorjenem urniku.",
       },
       {
         naslov: "Posredovanje ob napakah",
@@ -1379,7 +1125,7 @@ export const SERVICES: ServicePage[] = [
       title: "Kaj pripravite pred povpraševanjem",
       items: [
         "Vrsto in velikost objekta",
-        "Obstoječa poročila o meritvah in sheme omaric",
+        "Obstoječe sheme omaric in dokumentacijo",
         "Seznam znanih težav",
         "Kontaktno osebo za dostop do objekta",
       ],
@@ -1399,7 +1145,7 @@ export const SERVICES: ServicePage[] = [
       },
       {
         q: "Kaj dobimo po obisku?",
-        a: "Zapis opravljenih del, ugotovljenih pomanjkljivosti in priporočil. Po periodičnih meritvah prejmete tudi poročilo o meritvah.",
+        a: "Zapis opravljenih del, ugotovljenih pomanjkljivosti in priporočil.",
       },
     ],
     contactTitle: { before: "Iščete vzdrževalca v ", accent: "Mariboru", after: " ali okolici?" },

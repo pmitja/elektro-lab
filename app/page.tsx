@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     absolute: `Električar Maribor in okolica | ${NAME}`,
   },
   description:
-    "Zanesljive elektro storitve v Mariboru in okolici. Hišne in industrijske inštalacije, polnilnice, meritve, omarice, razsvetljava in elektro vzdrževanje.",
+    "Zanesljive elektro storitve v Mariboru in okolici. Hišne in industrijske inštalacije, prenove, omarice, razsvetljava in elektro vzdrževanje.",
   alternates: { canonical: "/" },
 };
 
@@ -65,14 +65,6 @@ const STORITVE: Service[] = [
     subject: "industrial installation",
   },
   {
-    naslov: "Električne polnilnice",
-    tekst:
-      "Montaža električnih polnilnic za domove, podjetja in večstanovanjske objekte.",
-    pill: "Domovi in podjetja",
-    photo: "/generated/services/polnilnice.jpg",
-    subject: "row of electric vehicle chargers",
-  },
-  {
     naslov: "Prenova elektroinštalacij",
     tekst:
       "Zamenjava in posodobitev starih inštalacij za varnejšo, preglednejšo in bolj zanesljivo uporabo.",
@@ -87,14 +79,6 @@ const STORITVE: Service[] = [
     pill: "Montaža in nadgradnja",
     photo: "/generated/services/omarice.jpg",
     subject: "wired breaker panel",
-  },
-  {
-    naslov: "Meritve elektroinštalacij",
-    tekst:
-      "Izvajanje meritev za preverjanje varnosti, ustreznosti in pravilnega delovanja elektroinštalacij.",
-    pill: "Varnost in ustreznost",
-    photo: "/generated/services/meritve.jpg",
-    subject: "multimeter",
   },
   {
     naslov: "Razsvetljava",
@@ -161,7 +145,7 @@ const STEVILKE = [
   { n: "5+", t: "let izkušenj z elektro deli" },
   { n: "100+", t: "izvedenih projektov" },
   { n: "100%", t: "preverjena in varna izvedba" },
-  { n: "11", t: "elektro storitev na enem mestu" },
+  { n: "9", t: "elektro storitev na enem mestu" },
 ];
 
 const FAQ = [
@@ -176,10 +160,6 @@ const FAQ = [
   {
     q: "Ali izvajate elektroinštalacije za novogradnje?",
     a: "Da. Izvajamo elektroinštalacije za hiše, stanovanja, novogradnje in poslovne objekte.",
-  },
-  {
-    q: "Ali izvajate meritve elektroinštalacij?",
-    a: "Da. Meritve so pomembne za preverjanje varnosti, ustreznosti in pravilnega delovanja elektroinštalacij.",
   },
   {
     q: "Kako najhitreje dobim ponudbo?",
@@ -264,7 +244,7 @@ export default function Home() {
                   </div>
                   <div className="glass-stat">
                     <span>Storitve</span>
-                    <strong>11</strong>
+                    <strong>9</strong>
                   </div>
                 </div>
               </div>
@@ -487,7 +467,7 @@ export default function Home() {
               <div className="head-row__side">
                 <p className="lead">
                   Podjetjem in fizičnim strankam v Mariboru in okolici pomagamo
-                  pri novogradnjah, prenovah, vzdrževanju in meritvah.
+                  pri novogradnjah, prenovah in vzdrževanju.
                 </p>
               </div>
             </div>
@@ -586,8 +566,8 @@ export default function Home() {
                 </h2>
               </div>
               <p className="lead">
-                Kratki odgovori o območju dela, manjših posegih, novogradnjah,
-                meritvah in ponudbi.
+                Kratki odgovori o območju dela, manjših posegih, novogradnjah
+                in ponudbi.
               </p>
               <Btn href="#povprasevanje" variant="navy">
                 Vprašajte nas

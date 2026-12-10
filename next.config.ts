@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
     return [
       { source: "/storitve", destination: "/#storitve", permanent: true },
       { source: "/reference", destination: "/", permanent: false },
+      // Services no longer offered.
+      { source: "/storitve/polnilnice", destination: "/storitve/elektroinstalacije", permanent: true },
+      { source: "/storitve/meritve", destination: "/storitve/elektroinstalacije", permanent: true },
     ];
   },
 };

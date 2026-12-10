@@ -9,7 +9,7 @@ import { EMAIL, NAME, OBMOCJA, TELEFON, TEL_HREF } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: `Kontakt | Električar Maribor in okolica | ${NAME}` },
   description:
-    "Kontaktirajte El Janko Mont za elektro storitve v Mariboru in okolici. Pošljite povpraševanje za elektroinštalacije, prenove, meritve, razsvetljavo ali vzdrževanje.",
+    "Kontaktirajte El Janko Mont za elektro storitve v Mariboru in okolici. Pošljite povpraševanje za elektroinštalacije, prenove, omarice, razsvetljavo ali vzdrževanje.",
   alternates: { canonical: "/kontakt" },
 };
 
