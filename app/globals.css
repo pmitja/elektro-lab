@@ -1471,14 +1471,19 @@ a {
   gap: 18px;
 }
 
+/* Flex with margins instead of grid gap: password managers inject empty
+   elements next to focused inputs, and a gap would give them space and
+   shift the form. */
 .field {
-  display: grid;
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   min-width: 0;
 }
 
 .field > span,
 .field__label {
+  margin-bottom: 8px;
   color: var(--ink);
   font-size: 13px;
   font-weight: 500;
@@ -1544,7 +1549,6 @@ a {
 .select {
   position: relative;
   display: grid;
-  gap: 8px;
 }
 
 .select__button {
