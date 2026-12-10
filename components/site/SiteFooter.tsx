@@ -4,7 +4,7 @@ import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { Btn, PulseLine } from "@/components/site/ui";
 import { EMAIL, NAME, TELEFON, TEL_HREF } from "@/lib/site";
 import { PHOTO_CREDITS } from "@/lib/photos";
-import { SERVICES, serviceHref } from "@/lib/services";
+import { SERVICE_NAV, serviceHref } from "@/lib/service-nav";
 
 const COMPANY = [
   { label: "Domov", href: "/" },
@@ -104,21 +104,26 @@ export default function SiteFooter({
                 </ul>
               </div>
               <div>
-                <h3>Storitve</h3>
-                <ul>
-                  {SERVICES.map((l) => (
-                    <li key={l.slug}>
-                      <Link href={serviceHref(l.slug)}>{l.short}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
                 <h3>Raziščite</h3>
                 <ul>
                   {EXPLORE.map((l) => (
                     <li key={l.href}>
                       <Link href={l.href}>{l.label}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="footer__services">
+                <h3>Storitve</h3>
+                <ul>
+                  {SERVICE_NAV.map(({ slug, label, Icon }) => (
+                    <li key={slug}>
+                      <Link href={serviceHref(slug)}>
+                        <span className="footer__svc-icon" aria-hidden="true">
+                          <Icon size={15} strokeWidth={2} />
+                        </span>
+                        <span>{label}</span>
+                      </Link>
                     </li>
                   ))}
                 </ul>

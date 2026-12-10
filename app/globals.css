@@ -2062,7 +2062,7 @@ a.svc {
 
 .footer__panel {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1.1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px;
   align-content: start;
   padding: 28px;
@@ -2101,6 +2101,64 @@ a.svc {
 .footer__panel a:hover {
   color: #fff;
   background-size: 100% 1px;
+}
+
+/* Services: full-width row under the two link columns, two columns with icons */
+
+.footer__services {
+  grid-column: 1 / -1;
+  padding-top: 24px;
+  border-top: 1px solid var(--on-navy-line);
+}
+
+.footer__services ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+
+.footer__panel .footer__services a {
+  display: flex;
+  gap: 12px;
+  min-height: 40px;
+  background: none;
+}
+
+.footer__panel .footer__services a:hover {
+  background: none;
+}
+
+.footer__services a > span:last-child {
+  background: linear-gradient(currentColor, currentColor) left 100% / 0 1px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+
+.footer__services a:hover > span:last-child {
+  background-size: 100% 1px;
+}
+
+.footer__svc-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--amber);
+  transition:
+    background-color 0.2s var(--ease),
+    color 0.2s var(--ease);
+}
+
+.footer__services a:hover .footer__svc-icon {
+  background: var(--amber);
+  color: var(--navy);
+}
+
+@media (max-width: 520px) {
+  .footer__services ul {
+    grid-template-columns: 1fr;
+  }
 }
 
 .footer__bottom {
