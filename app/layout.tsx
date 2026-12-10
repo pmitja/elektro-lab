@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { instrumentSans, instrumentSerif, spaceGrotesk } from "@/lib/fonts";
-import { NAME, SITE_URL, businessJsonLd } from "@/lib/site";
+import { NAME, SITE_URL, businessJsonLd, websiteJsonLd } from "@/lib/site";
 import RouteScrollReset from "@/components/RouteScrollReset";
 import SmoothScroll from "@/components/site/SmoothScroll";
 import Reveal from "@/components/site/Reveal";
@@ -36,7 +36,9 @@ export default function RootLayout({
       <body id="top">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([businessJsonLd, websiteJsonLd]),
+          }}
         />
         <a className="skip-link" href="#main">
           Skoči na vsebino

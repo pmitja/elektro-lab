@@ -4,7 +4,15 @@ import SiteHeader from "@/components/site/SiteHeader";
 import SiteFooter from "@/components/site/SiteFooter";
 import ContactSection, { CtaBar } from "@/components/site/ContactSection";
 import { Eyebrow, PulseLine } from "@/components/site/ui";
-import { EMAIL, NAME, OBMOCJA, TELEFON, TEL_HREF } from "@/lib/site";
+import {
+  BUSINESS_ID,
+  EMAIL,
+  NAME,
+  OBMOCJA,
+  SITE_URL,
+  TELEFON,
+  TEL_HREF,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: `Kontakt | Električar Maribor in okolica | ${NAME}` },
@@ -16,6 +24,18 @@ export const metadata: Metadata = {
 export default function Kontakt() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            url: `${SITE_URL}/kontakt`,
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+            about: { "@id": BUSINESS_ID },
+          }),
+        }}
+      />
       <SiteHeader active="/kontakt" ctaHref="#povprasevanje" />
 
       <main id="main">

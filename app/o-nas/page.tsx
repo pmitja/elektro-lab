@@ -5,7 +5,7 @@ import SiteFooter from "@/components/site/SiteFooter";
 import { CtaBar } from "@/components/site/ContactSection";
 import { Btn, Eyebrow, Photo, PulseLine } from "@/components/site/ui";
 import { WordReveal } from "@/components/site/motion";
-import { NAME } from "@/lib/site";
+import { BUSINESS_ID, NAME, SITE_URL } from "@/lib/site";
 import { PHOTOS } from "@/lib/photos";
 
 export const metadata: Metadata = {
@@ -50,6 +50,18 @@ const STEVILKE = [
 export default function ONas() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            url: `${SITE_URL}/o-nas`,
+            isPartOf: { "@id": `${SITE_URL}/#website` },
+            about: { "@id": BUSINESS_ID },
+          }),
+        }}
+      />
       <SiteHeader active="/o-nas" />
 
       <main id="main">

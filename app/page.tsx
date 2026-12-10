@@ -18,7 +18,7 @@ import ContactSection, { CtaBar } from "@/components/site/ContactSection";
 import { Btn, Eyebrow, Photo, PulseLine } from "@/components/site/ui";
 import { HScroll, WordReveal } from "@/components/site/motion";
 import HeroVideo from "@/components/site/HeroVideo";
-import { BUSINESS_ID, NAME } from "@/lib/site";
+import { BUSINESS_ID, NAME, OBMOCJA, TELEFON } from "@/lib/site";
 import { PHOTOS } from "@/lib/photos";
 import { SERVICES, serviceHref } from "@/lib/services";
 
@@ -150,8 +150,14 @@ const STEVILKE = [
 
 const FAQ = [
   {
+    q: "Katere elektro storitve izvajate?",
+    a: `${NAME} izvaja ${SERVICES.length} elektro storitev: ${SERVICES.map((s) => s.short.toLowerCase()).join("; ")}. Delamo za domove, stanovanja, novogradnje in podjetja.`,
+  },
+  {
     q: "Ali delujete samo v Mariboru?",
-    a: "Primarno delujemo na območju Maribora in okolice. Za večje projekte se lahko dogovorimo tudi za izvedbo na širšem območju.",
+    a: `Ne. Poleg Maribora delamo v krajih ${OBMOCJA.filter((k) => k !== "Maribor")
+      .join(", ")
+      .replace(/, ([^,]+)$/, " in $1")}. Za večje projekte se lahko dogovorimo tudi za izvedbo na širšem območju.`,
   },
   {
     q: "Ali izvajate tudi manjša elektro dela?",
@@ -163,7 +169,7 @@ const FAQ = [
   },
   {
     q: "Kako najhitreje dobim ponudbo?",
-    a: "Najhitreje tako, da izpolnite obrazec in na kratko opišete, kaj potrebujete. Pri večjih projektih se lahko dogovorimo tudi za ogled.",
+    a: `Najhitreje tako, da izpolnite obrazec ali pokličete na ${TELEFON} in na kratko opišete, kaj potrebujete. Pri večjih projektih se dogovorimo tudi za ogled.`,
   },
 ];
 

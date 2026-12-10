@@ -1,3 +1,5 @@
+import { SERVICE_NAV, serviceHref } from "@/lib/service-nav";
+
 export const NAME = "El Janko Mont";
 export const TELEFON = "040 536 395";
 export const TEL_HREF = "tel:+38640536395";
@@ -34,12 +36,30 @@ export const businessJsonLd = {
     addressCountry: "SI",
   },
   areaServed: OBMOCJA.map((name) => ({ "@type": "City", name })),
-  knowsAbout: [
-    "Elektroinštalacije",
-    "Prenova elektroinštalacij",
-    "Električne omarice",
-    "Razsvetljava",
-    "Pametne inštalacije",
-    "Elektro vzdrževanje",
-  ],
+  knowsAbout: SERVICE_NAV.map((s) => s.label),
+  // Ties the business to each service page, so AI engines see one entity
+  // offering these services rather than separate unrelated pages.
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Elektro storitve",
+    itemListElement: SERVICE_NAV.map((s) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        "@id": `${SITE_URL}${serviceHref(s.slug)}#service`,
+        name: s.label,
+        url: `${SITE_URL}${serviceHref(s.slug)}`,
+      },
+    })),
+  },
+};
+
+export const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  name: NAME,
+  url: SITE_URL,
+  inLanguage: "sl",
+  publisher: { "@id": BUSINESS_ID },
 };

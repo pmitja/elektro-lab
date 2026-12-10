@@ -196,6 +196,42 @@ Plugin claude-seo je dodan v nastavitve Claude Code (`~/.claude/settings.json`) 
 
 ---
 
+## 7. AEO / GEO (AI iskalniki)
+
+Cilj: da ChatGPT, Perplexity, Copilot, Gemini in Google AI Overviews na vprašanje "kateri električar v Mariboru ..." omenijo in citirajo El Janko Mont.
+
+### Narejeno v kodi (10. 12.)
+
+- **`/llms.txt`** in **`/llms-full.txt`**: povzetek podjetja in celotna vsebina vseh strani storitev (opis, kdaj, kaj vključuje, postopek, FAQ) v čistem tekstu. Generirano iz `lib/services.ts`, zato se ne more razhajati s stranmi. Google tega ne uporablja; ChatGPT, Claude in Perplexity ga lahko.
+- **Schema**: `ElectricalContractor` ima zdaj `hasOfferCatalog`, ki ga poveže z vsako stranjo storitve (isti `@id` kot `Service` na strani). Dodan `WebSite` entiteta, `AboutPage` na `/o-nas`, `ContactPage` na `/kontakt`.
+- **FAQ na domači strani**: odgovori zdaj začnejo z direktnim odgovorom in naštejejo dejanske storitve in kraje (prej "primarno Maribor in okolica"). Dodano vprašanje "Katere elektro storitve izvajate?".
+- `robots.txt` dovoljuje vse crawlerje (`*`), tudi `OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`. Preveri, da gostitelj/CDN (Vercel firewall, Cloudflare) AI botov ne blokira.
+
+### Kar mora narediti naročnik (največji vpliv)
+
+1. **Bing Places for Business** in **Bing Webmaster Tools**. ChatGPT in Copilot iščeta po Bingovem indeksu; brez Binga podjetja tam praktično ni.
+2. **Google Business Profile** z ocenami (glej poglavje 3). Gemini in AI Overviews jemljeta lokalna podjetja iz GBP.
+3. **Enako ime in opis povsod** (bizi.si, Facebook, imeniki, GBP): "El Janko Mont, električar iz Maribora: elektroinštalacije, prenove, omarice, razsvetljava ...". AI modeli iščejo soglasje več virov.
+4. **Omembe na tujih straneh**: lokalni mediji, seznami obrtnikov, partnerji (arhitekti, trgovine z elektro materialom), Mojster.net. Priporočila ("koga priporočate?") AI sestavi iz teh virov, ne iz naše strani.
+5. **Konkretna dejstva na strani**, ki jih AI rad citira: okvirne cene ali razponi, tipično trajanje (npr. prenova stanovanja), odzivni čas, licence, delovni čas, leto ustanovitve. Trenutno jih ni, ker jih ne poznamo; ne izmišljujemo jih.
+6. **Številke na domači strani** ("5+ let", "100+ projektov") naj bodo resnične. AI in stranke jih jemljejo dobesedno.
+
+### Mesečno spremljanje (brez orodij)
+
+Vsak mesec vsako poizvedbo poženi 3-krat v ChatGPT (z iskanjem), Perplexity in Googlu ter zapiši, ali je El Janko Mont omenjen (npr. "2/3"):
+
+- električar Maribor
+- dober električar v Mariboru priporočilo
+- prenova elektroinštalacije stanovanje Maribor
+- zamenjava elektro omarice Maribor
+- elektroinštalacije novogradnja Maribor cena
+- električar Lenart / Slovenska Bistrica / Ruše
+- elektro vzdrževanje za podjetja Maribor
+
+Ko te ne omenijo, poglej, katere vire AI citira. Tisti viri so seznam, kamor se je treba vpisati.
+
+---
+
 ## Akcijski načrt
 
 **Takoj (ta teden, večinoma koda)**
